@@ -2,16 +2,35 @@
 
 API REST con FastAPI y servicios Python.
 
+## Ejecutar el esqueleto de API
+
+Desde la carpeta `backend/`:
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+# Copiar .env.example como .env y ajustar CORS_ORIGINS si es necesario.
+uvicorn app.main:app --reload
+```
+
+Documentación interactiva: `http://localhost:8000/docs`.
+
+## Contrato
+
+- `GET /health`: informa disponibilidad de API y modelo.
+- `POST /predict`: recibe JSON `{"url":"https://..."}`.
+- Especificación compartida: `../docs/api/CONTRACT.md` y `../docs/api/openapi.yaml`.
+
+El endpoint de predicción devuelve temporalmente `503 MODEL_NOT_READY` hasta que se implementen la descarga segura, el procesamiento y la integración con la CNN real. No devuelve predicciones inventadas.
+
 ## Responsabilidades
 
-- Definir y documentar el contrato JSON de la API.
-- Implementar `POST /predict` recibiendo `{"url":"https://..."}`.
-- Validar esquema HTTPS, DNS, IP pública, redirecciones y destino para prevenir SSRF.
-- Descargar únicamente audio directo y autorizado, con límite de 50 MB y timeout.
-- Verificar el formato real MP3/WAV, duración mínima de 10 segundos y presencia de señal.
-- Procesar con Librosa/NumPy: 22.050 Hz, mono, fragmento de 30 segundos, padding y log-Mel.
-- Estimar BPM usando audio real, sin contar el padding.
-- Cargar y ejecutar la CNN entregada por el módulo `ai/`.
-- Eliminar archivos temporales en un bloque de limpieza garantizada, también ante errores.
-
-El backend integra los modelos; no es responsable de entrenarlos. Mantener separado el acceso HTTP, la lógica de negocio, el procesamiento y la inferencia.
+- Validación SSRF completa (HTTPS, DNS, IP pública, redirecciones).
+- Descarga directa autorizada, máximo 50 MB y timeout.
+- Verificación de formato real MP3/WAV, duración mínima de 10 segundos y señal suficiente.
+- Procesamiento Librosa/NumPy conforme a la configuración aprobada.
+- BPM calculado sin incluir padding.
+- Inferencia mediante el contrato `ai/INFERENCE_CONTRACT.md`.
+- Limpieza garantizada de temporales.

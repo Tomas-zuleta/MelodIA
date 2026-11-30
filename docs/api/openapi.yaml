@@ -1,0 +1,130 @@
+openapi: 3.1.0
+info:
+  title: MelodIA API
+  version: 1.0.0
+  description: Contrato REST compartido entre React, FastAPI y el módulo de inferencia IA.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Estado del backend y disponibilidad de la CNN
+      responses:
+        "200":
+          description: Estado del servicio
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /predict:
+    post:
+      summary: Clasifica audio desde una URL HTTPS directa
+      description: Solo MP3/WAV directos y autorizados. Máximo 50 MB; mínimo 10 segundos.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictRequest"
+            example:
+              url: https://ejemplo.com/audio/cancion.mp3
+      responses:
+        "200":
+          description: Clasificación completada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictResponse"
+        "400":
+          description: URL o audio no válido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: Audio supera 50 MB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Solicitud inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: Error al obtener audio remoto
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Modelo CNN no disponible
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    PredictRequest:
+      type: object
+      additionalProperties: false
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+          description: URL HTTPS directa a un MP3 o WAV.
+    GenreProbability:
+      type: object
+      required: [genre, probability]
+      properties:
+        genre:
+          type: string
+        probability:
+          type: number
+          minimum: 0
+          maximum: 1
+    PredictResponse:
+      type: object
+      required: [genre, confidence, probabilities, tempo_bpm, warning]
+      properties:
+        genre:
+          type: string
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        probabilities:
+          type: array
+          items:
+            $ref: "#/components/schemas/GenreProbability"
+        tempo_bpm:
+          type: [number, "null"]
+          minimum: 0
+        warning:
+          type: [string, "null"]
+    HealthResponse:
+      type: object
+      required: [status, model_available]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        model_available:
+          type: boolean
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, details]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: [object, array, string, "null"]
