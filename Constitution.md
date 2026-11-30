@@ -21,9 +21,9 @@
 - Separar el frontend, el backend y los modelos de inteligencia artificial.
 - Utilizar nombres descriptivos para variables, funciones y archivos.
 - Manejar los errores durante la carga y el procesamiento de audios.
-- Validar los formatos de audio antes de procesarlos.
+- Validar las URL y el contenido real de los audios antes de procesarlos.
 - Conservar los archivos de audio originales sin modificarlos.
-- Admitir archivos de audio en formato MP3 y WAV.
+- Admitir enlaces HTTPS directos a audios MP3 y WAV; no requerir la carga manual de archivos.
 - Eliminar los archivos temporales después del procesamiento.
 - Documentar las funcionalidades desarrolladas.
 - Implementar una tarea a la vez.
@@ -60,7 +60,7 @@
 - No implementar detección en tiempo real mediante micrófono.
 - No utilizar bases de datos en esta primera versión.
 - No implementar registro ni autenticación de usuarios.
-- No almacenar permanentemente los audios cargados por los usuarios.
+- No almacenar permanentemente audios obtenidos desde enlaces.
 - No agregar funcionalidades no solicitadas.
 
 ## Reglas para la IA
@@ -75,3 +75,11 @@
 - No inventar resultados de entrenamiento, predicciones ni métricas.
 - No declarar pruebas exitosas sin ejecutarlas.
 - Mantener el código organizado, comprensible y documentado.
+
+## Entrada por enlace aprobada
+
+- El usuario ingresa una URL HTTPS directa a un MP3 o WAV; no sube archivos manualmente.
+- Proteger el backend contra SSRF: rechazar localhost, IP internas y privadas, comprobar DNS y redirecciones, limitar tamaño (50 MB) y tiempos de descarga.
+- Obtener solo audio accesible de forma autorizada y eliminar siempre archivos temporales.
+- Los enlaces a páginas de Spotify, YouTube u otros servicios sin audio directamente accesible no son compatibles; no eludir restricciones ni DRM.
+- Mantener intactos los modelos, los géneros, el entrenamiento y el preprocesamiento aprobados.

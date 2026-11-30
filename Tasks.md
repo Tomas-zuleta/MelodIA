@@ -651,9 +651,9 @@ Dependencias: T42.
 
 - [ ] Estado: pendiente.
 
-Objetivo: recibir archivos de audio mediante POST /predict.
+Objetivo: recibir el enlace de audio por JSON mediante POST /predict.
 
-Resultado esperado: endpoint capaz de recibir archivos y devolver resultados de clasificación.
+Resultado esperado: endpoint que obtiene temporalmente el audio autorizado y devuelve resultados de clasificación.
 
 Requisitos relacionados: RF-01, RF-06, RF-07, RF-08, RNF-09.
 
@@ -761,13 +761,13 @@ Criterios relacionados: CA-40.
 
 Dependencias: T50.
 
-### T52. Implementar el componente de carga de audio
+### T52. Implementar el componente de enlace de audio
 
 - [ ] Estado: pendiente.
 
-Objetivo: permitir la selección de archivos MP3 y WAV.
+Objetivo: permitir ingresar una URL HTTPS directa a MP3 o WAV sin subir archivos.
 
-Resultado esperado: componente AudioUpload.jsx funcional.
+Resultado esperado: componente AudioUrlInput.jsx funcional.
 
 Requisitos relacionados: RF-01, RF-03, RF-16.
 
@@ -807,7 +807,7 @@ Dependencias: T52.
 
 - [ ] Estado: pendiente.
 
-Objetivo: enviar archivos de audio y recibir las respuestas de clasificación.
+Objetivo: enviar la URL por JSON y recibir la respuesta de clasificación.
 
 Resultado esperado: archivo api.js conectado con el backend.
 
@@ -1150,3 +1150,7 @@ El proyecto podrá considerarse finalizado cuando:
 - Los incumplimientos pendientes hayan sido resueltos o aceptados expresamente por los responsables del proyecto.
 
 El desarrollo deberá seguir el orden establecido y no podrá incorporar funcionalidades adicionales sin autorización.
+
+## Alcance actualizado de tareas de entrada
+
+En T43, T44, T52, T53, T55, T56, T61, T62, T67, T68 y T69 sustituir la entrada/selección/subida de archivo por un campo URL HTTPS y JSON `{"url":"..."}`. El backend validará esquema, destino público, DNS y redirecciones (SSRF), formato MP3/WAV real, máximo 50 MB, duración mínima, tiempos de descarga y borrado de temporales. Los enlaces a plataformas que no expongan audio directamente de forma autorizada deben rechazarse con un error claro. No alterar la CNN ni las reglas de clasificación.

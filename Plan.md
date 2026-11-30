@@ -232,7 +232,7 @@ Archivo principal: main.py.
 Responsabilidades:
 
 - Inicializar FastAPI.
-- Recibir archivos de audio desde el frontend.
+- Recibir enlaces HTTPS desde el frontend y recuperar temporalmente el audio autorizado con validación segura del destino.
 - Validar las solicitudes.
 - Coordinar el procesamiento del audio.
 - Ejecutar la predicción mediante la CNN.
@@ -250,7 +250,7 @@ Permitirá verificar la disponibilidad del backend y del modelo.
 
 POST /predict
 
-Permitirá recibir un archivo de audio y devolver los resultados de clasificación.
+Permitirá recibir el campo JSON `url` con un enlace HTTPS directo a un MP3 o WAV y devolver los resultados de clasificación.
 
 La respuesta de clasificación incluirá:
 
@@ -268,9 +268,9 @@ Tecnologías: React y Material UI.
 
 Componentes principales:
 
-AudioUpload.jsx:
+AudioUrlInput.jsx:
 
-- Permitir seleccionar archivos MP3 y WAV.
+- Permitir introducir enlaces HTTPS directos a MP3 o WAV.
 - Realizar validaciones iniciales.
 - Mostrar información del archivo seleccionado.
 - Manejar la cancelación de la selección.
@@ -299,7 +299,7 @@ Home.jsx:
 
 api.js:
 
-- Enviar archivos de audio al backend.
+- Enviar la URL del audio al backend como JSON.
 - Recibir las respuestas de la API REST.
 - Gestionar errores de comunicación.
 
@@ -419,12 +419,12 @@ No se modificarán los géneros establecidos sin autorización.
 ### 6.2. Flujo de funcionamiento de la aplicación
 
 1. El usuario abre MelodIA.
-2. Selecciona un archivo de audio MP3 o WAV.
+2. Ingresa una URL HTTPS directa a un MP3 o WAV accesible.
 3. El frontend realiza las validaciones iniciales.
 4. El usuario puede reproducir el audio.
 5. El usuario selecciona la opción de analizar.
-6. El frontend envía el archivo a FastAPI.
-7. El backend valida el archivo.
+6. El frontend envía el enlace a FastAPI.
+7. El backend valida la URL y obtiene el audio temporal para procesarlo.
 8. El sistema procesa el audio.
 9. Se estima el tempo utilizando el fragmento real.
 10. Se genera el espectrograma log-Mel.
@@ -527,7 +527,7 @@ El proyecto se desarrollará en las siguientes fases:
 - Crear la estructura de React.
 - Configurar Material UI.
 - Diseñar la interfaz principal.
-- Implementar la selección de archivos.
+- Implementar un campo de enlace para analizar audio.
 - Implementar el reproductor.
 - Implementar la visualización de resultados.
 - Gestionar los estados de carga y error.
@@ -621,7 +621,7 @@ Se verificará:
 
 Se comprobará que el usuario pueda:
 
-- Seleccionar un archivo de audio.
+- Ingresar un enlace HTTPS directo a audio.
 - Reproducir la canción.
 - Ejecutar el análisis.
 - Visualizar el género musical.
@@ -766,3 +766,6 @@ Al finalizar el desarrollo se espera obtener:
 El desarrollo se realizará siguiendo las tareas establecidas en TASKS.md.
 
 No se avanzará a una nueva tarea sin verificar el resultado esperado de la tarea anterior.
+## Ajuste aprobado: entrada mediante enlace
+
+El formulario principal recibirá una URL HTTPS directa a MP3 o WAV, no un archivo subido por el usuario. `POST /predict` recibirá JSON con `url`. El backend validará esquema HTTPS, DNS/IP públicos, cada redirección, permisos, contenido MP3/WAV real, máximo 50 MB, duración mínima y límites de tiempo antes de ejecutar el procesamiento existente. Rechazará enlaces a páginas que no expongan audio descargable autorizado. Eliminará todo archivo temporal, incluso ante errores. La arquitectura CNN, características, géneros y predicción se mantienen sin cambios.

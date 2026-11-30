@@ -31,7 +31,7 @@ También se busca comparar el rendimiento de la red neuronal convolucional con u
 
 ## 4. Requisitos funcionales
 
-RF-01: Permitir cargar archivos de audio en formato MP3 y WAV.
+RF-01: Permitir pegar un enlace HTTPS directo a un MP3 o WAV sin subir archivos.
 
 RF-02: Permitir reproducir el audio seleccionado.
 
@@ -65,7 +65,7 @@ RF-16: Mantener el estado de la aplicación cuando el usuario cancele la selecci
 
 RF-17: Mostrar el mensaje "Clasificación de baja confianza" cuando la probabilidad máxima estimada sea inferior al 50 %.
 
-RF-18: Deshabilitar el botón de análisis cuando no exista un archivo válido seleccionado.
+RF-18: Deshabilitar el botón de análisis cuando no exista una URL HTTPS válida.
 
 RF-19: Mostrar un mensaje de error cuando no sea posible establecer comunicación con el backend.
 
@@ -157,7 +157,7 @@ Desarrollada con React y Material UI.
 
 Será responsable de:
 
-- Permitir la selección de archivos de audio.
+- Permitir ingresar enlaces HTTPS directos a audio.
 - Reproducir los archivos seleccionados.
 - Permitir al usuario ejecutar el análisis musical.
 - Mostrar indicadores de procesamiento.
@@ -429,7 +429,7 @@ MelodIA/
         ├── App.jsx
         ├── main.jsx
         ├── components/
-        │   ├── AudioUpload.jsx
+        │   ├── AudioUrlInput.jsx
         │   ├── AudioPlayer.jsx
         │   └── GenreResults.jsx
         ├── pages/
@@ -443,7 +443,7 @@ Los archivos de implementación, los modelos entrenados, los conjuntos de datos 
 
 ## 7. Reglas de negocio
 
-RN-01: Solo se procesarán archivos de audio válidos en formato MP3 y WAV.
+RN-01: Solo se procesarán audios MP3 o WAV válidos recuperados desde enlaces HTTPS directos autorizados.
 
 RN-02: El sistema no modificará los archivos de audio originales.
 
@@ -543,7 +543,7 @@ RN-33: El conjunto de prueba permanecerá reservado para la evaluación final de
 
 ## 8. Criterios de aceptación
 
-CA-01: La aplicación permite cargar archivos de audio en formato MP3 y WAV.
+CA-01: La aplicación permite pegar un enlace HTTPS directo a MP3 o WAV, sin subir archivos.
 
 CA-02: El usuario puede reproducir el archivo de audio seleccionado.
 
@@ -704,3 +704,7 @@ Antes del entrenamiento definitivo deberán resolverse los siguientes aspectos:
 - Validar el umbral inicial de baja confianza del 50 %.
 
 Estas decisiones deberán documentarse y resolverse durante las etapas correspondientes, sin modificar el alcance del proyecto sin autorización.
+
+## Modificación de entrada aprobada: enlace musical
+
+La única modificación funcional es reemplazar el archivo subido con un campo URL. `POST /predict` recibirá `{"url":"https://ejemplo.com/cancion.mp3"}`. Validar HTTPS, IP públicas (incluidos DNS y redirecciones), formato real MP3/WAV, máximo de 50 MB, duración mínima de 10 segundos, permisos y tiempos de descarga. Rechazar localhost/redes privadas y enlaces a páginas de reproducción sin acceso autorizado a audio directo. Descargar solo temporalmente y eliminar siempre. Mantener CNN, entrenamiento, géneros, preprocesamiento y resultados anteriores. El reproductor solo funcionará si el origen permite reproducir el audio.
