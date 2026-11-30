@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / React
+node_modules/
+dist/
+build/
+.vite/
+
+# Datos y artefactos locales
+ai/dataset/raw/*
+!ai/dataset/raw/.gitkeep
+ai/dataset/processed/*
+!ai/dataset/processed/.gitkeep
+ai/artifacts/*
+!ai/artifacts/.gitkeep
+backend/temp/*
+!backend/temp/.gitkeep
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
