@@ -38,6 +38,14 @@ python -m ai.src.data.import_fma --metadata data/fma_metadata/tracks.csv --audio
 
 Repeat `--allowed-license` for each separately approved license. The importer does not download audio, does not infer licenses, and maps only the exact FMA genre names configured in `src/data/import_fma.py` by default. Use `--genre-map` with a reviewed JSON mapping to add other source genres. The default mapping covers only Hip-Hop, Pop, Rock, and Electronic; it does not supply the Colombian classes or all twenty project genres.
 
+ACMUS-MIR can supplement three Colombian target classes. After downloading and extracting a subset, import its annotation CSV and matching Audio directory. For the rhythm subset:
+
+```bash
+python -m ai.src.data.import_acmus --annotations "path/to/rhythm_set.csv" --audio-dir "path/to/Rhythm set/Audio" --set-prefix rh --manifest ai/dataset/metadata_template.csv --accept-noncommercial-sharealike
+```
+
+Use `--set-prefix if` or `--set-prefix sc` for the instrumental-format or scale subsets. The importer maps only bambuco, cumbia, and currulao by default and requires the non-commercial/share-alike acknowledgement because the dataset is CC BY-NC-SA 4.0. Confirm that this license is compatible with the project's intended use before importing.
+
 Audit the dataset manifest after populating it with licensed audio:
 
 ```bash
@@ -61,6 +69,7 @@ python -m pytest ai/tests -q
 - `src/data/split_dataset.py` validates metadata, requires at least seven distinct original tracks per target genre, and creates deterministic, stratified approximately 70/15/15 partitions over original `track_id`; all segments from one recording stay together, and every represented genre appears in each partition. Each genre needs at least seven distinct original tracks.
 - `src/data/audit_dataset.py` provides a pre-training CLI to verify provenance, canonical labels, audio file paths, per-class track counts, and split coverage.
 - `src/data/import_fma.py` indexes locally downloaded FMA audio into the manifest only when its exact license is allow-listed, its genre has an explicit canonical mapping, and the referenced MP3 exists.
+- `src/data/import_acmus.py` indexes locally downloaded ACMUS-MIR segments, requires acknowledgement of its CC BY-NC-SA 4.0 terms, and preserves the original recording identity across segments.
 - `src/preprocessing.py` validates mono waveforms, enforces the ten-second minimum before padding, resamples to 22,050 Hz, crops to thirty seconds, zero-pads shorter valid recordings, and creates the expected log-Mel tensor.
 - `src/models/cnn.py` builds the initial CNN baseline with three convolutional blocks and a twenty-class softmax output. Its hyperparameters are starting values and must be tuned using validation data only.
 - `src/training/train.py` loads the manifest, performs the grouped split before reading audio, extracts log-Mel tensors, trains the CNN with early stopping and learning-rate reduction, and saves the Keras model.
