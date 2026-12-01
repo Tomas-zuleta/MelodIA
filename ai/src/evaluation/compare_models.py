@@ -129,7 +129,7 @@ def main() -> None:
     destination = args.output.expanduser().resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
-        json.dumps(comparison, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(comparison, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     print(f"Model comparison saved to: {destination}")
