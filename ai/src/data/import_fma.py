@@ -136,6 +136,7 @@ def import_fma_metadata(
         genre_map=mapping,
     )
 
+    new_rows_count = len(imported)
     destination = Path(manifest_path).expanduser().resolve()
     if destination.is_file():
         existing = pd.read_csv(destination, dtype={"track_id": str})
@@ -163,12 +164,8 @@ def import_fma_metadata(
     imported.to_csv(destination, index=False)
     return {
         "manifest_path": str(destination),
-        "imported_tracks": int(
-            imported["track_id"].astype(str).str.startswith("fma:").sum()
-        ),
-        "new_rows": int(
-            len(imported) if not destination.exists() else len(imported)
-        ),
+        "imported_tracks": int(new_rows_count),
+        "total_manifest_rows": int(len(imported)),
         "skipped": skipped,
     }
 
