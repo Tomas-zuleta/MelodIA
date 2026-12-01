@@ -106,3 +106,17 @@ The instrumental-format and scale subsets use `--set-prefix if` and `--set-prefi
 - MTG-Jamendo does not directly provide exact genre tags for the MelodIA Colombian classes, reggaeton, trap, or drill. It is therefore a supplementary international source, not a solution for all twenty classes.
 
 - Upstream source validation performed for this importer: the official `audio_licenses.txt` contains 55,701 unique MP3 license records in the documented three-line format; all 55,215 rows in the official `autotagging_genre.tsv` subset have a matching license record. No malformed records were found in that snapshot.
+
+### MTG-Jamendo preliminary license and genre screening
+
+Run the local candidate inventory after preparing the original per-track license CSV:
+
+```powershell
+python -m ai.src.data.review_mtg_candidates --metadata data/external/mtg-jamendo-source/data/autotagging_genre.tsv --licenses data/external/mtg-jamendo-reviewed-input.csv
+```
+
+The command writes `data/external/mtg-candidate-review.csv` and `data/external/mtg-candidate-review.json`. These are local outputs under the ignored `data/external/` directory and must not be committed.
+
+The screening groups exact license URLs into preliminary families. It includes BY, BY-SA, BY-NC, and BY-NC-SA recordings as candidates for human review; it excludes ND, Art Libre, and unrecognized license families from the initial candidate CSV. It also excludes tracks with no exact mapped genre or more than one mapped genre. This is a conservative project screening rule, not a legal determination that a license is suitable. Review each exact license version and its conditions before adding it to the importer's explicit `--allowed-license` arguments. The dataset's non-commercial research restriction remains applicable to the entire collection.
+
+The candidate report does not download audio, approve licenses, modify the training manifest, or create a legal clearance record. Preserve attribution and comply with any applicable share-alike obligations when preparing derived materials.
