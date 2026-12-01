@@ -9,7 +9,7 @@ from ai.src.data.audit_dataset import audit_dataset
 
 def make_manifest(tmp_path, missing_file: bool = False) -> pd.DataFrame:
     rows = []
-    selected_genres = GENRES[:4]
+    selected_genres = GENRES
     for genre_index, genre in enumerate(selected_genres):
         for track_index in range(7):
             track_id = f"{genre}-{track_index}"
@@ -35,10 +35,10 @@ def test_audit_reports_class_and_partition_track_counts(tmp_path) -> None:
 
     report = audit_dataset(manifest_path)
 
-    assert report["audio_file_count"] == 28
+    assert report["audio_file_count"] == 140
     assert report["unique_original_tracks"] == 28
     assert report["class_track_counts"][GENRES[0]] == 7
-    assert report["classes_without_tracks"] == list(GENRES[4:])
+    assert report["classes_without_tracks"] == []
     assert sum(
         partition["tracks"] for partition in report["partitions"].values()
     ) == 28
