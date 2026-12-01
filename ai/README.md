@@ -41,6 +41,7 @@ python -m pytest ai/tests -q
 - `labels.json` is the canonical ordered list of genre identifiers. Do not reorder it after training a model unless the model and all associated artifacts are rebuilt.
 - `src/config.py` centralizes the approved audio dimensions, split ratios, paths, and class list.
 - `dataset/metadata_template.csv` defines the minimum dataset manifest, including original track identity and provenance/license fields.
+- `DATASET_SOURCES.md` documents candidate international and Colombian datasets, licensing caveats, and the curation workflow.
 - `src/data/split_dataset.py` validates metadata and creates deterministic, approximately 70/15/15 partitions grouped by original `track_id`; all segments from one recording stay in the same partition.
 - `src/preprocessing.py` validates mono waveforms, enforces the ten-second minimum before padding, resamples to 22,050 Hz, crops to thirty seconds, zero-pads shorter valid recordings, and creates the expected log-Mel tensor.
 - `src/models/cnn.py` builds the initial CNN baseline with three convolutional blocks and a twenty-class softmax output. Its hyperparameters are starting values and must be tuned using validation data only.
@@ -49,7 +50,7 @@ python -m pytest ai/tests -q
 - `src/features.py` extracts fixed-length MFCC, chroma, spectral, zero-crossing, RMS, and tempo features for the Random Forest baseline, excluding artificial padding.
 - `src/models/random_forest.py` defines the comparison classifier; `src/training/train_random_forest.py` trains it on the training tracks and reports held-out test metrics.
 - `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON.
-- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, CNN architecture, inference, and evaluation metrics.
+- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, CNN architecture, inference, evaluation metrics, and Random Forest feature extraction.
 
 The log-Mel implementation currently converts Mel power to decibels with a fixed reference of 1.0 and does not apply additional per-example scaling. The final normalization and silence-detection policies remain pending team approval and must be kept consistent with the backend.
 
@@ -57,7 +58,7 @@ The log-Mel implementation currently converts Mel power to decibels with a fixed
 
 Create one row per audio segment in `dataset/metadata_template.csv`. Reuse the same `track_id` for every segment extracted from one original recording. The `genre` value must be one of the identifiers in `labels.json`. Record the dataset name, source, and license so that provenance can be reviewed before training. Do not add unlicensed or unverified recordings.
 
-Use `split_by_track(metadata)` from `src/data/split_dataset.py` to create train, validation, and test dataframes. The split is approximate by track count, deterministic for a fixed seed, and prevents the same `track_id` from crossing partitions. Review per-genre coverage and counts before training; do not assume every genre is adequately represented.
+Use `split_by_track(metadata)` from `src/data/split_dataset.py` to create train, validation, and test dataframes. The split is approximate by track count, deterministic for a fixed seed, and prevents the same `track_id` from crossing partitions. Review per-genre coverage and counts before training; do not assume every genre is adequately represented. At least four distinct original tracks are required to construct non-empty splits, but a substantially larger and diverse collection is necessary for meaningful model evaluation.
 
 ## Training
 
