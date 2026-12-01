@@ -32,7 +32,6 @@ def audit_dataset(
     validate_metadata(metadata)
     validate_provenance(metadata)
     validate_genre_coverage(metadata, GENRES)
-    validate_genre_coverage(metadata, GENRES)
 
     observed_genres = set(metadata["genre"].astype(str))
     unknown_genres = sorted(observed_genres - set(GENRES))
