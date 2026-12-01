@@ -50,6 +50,36 @@ def validate_metadata(metadata: pd.DataFrame) -> None:
         )
 
 
+
+def validate_genre_coverage(
+    metadata: pd.DataFrame,
+    expected_genres: tuple[str, ...] | list[str],
+) -> None:
+    """Require every target class to have enough independent original tracks."""
+    validate_metadata(metadata)
+    track_labels = metadata[["track_id", "genre"]].drop_duplicates("track_id")
+    counts = track_labels.groupby("genre")["track_id"].nunique()
+    missing = sorted(set(expected_genres) - set(counts.index))
+    if missing:
+        raise DatasetValidationError(
+            "Dataset is missing required MelodIA genres: " + ", ".join(missing)
+        )
+
+    insufficient = {
+        genre: int(counts.get(genre, 0))
+        for genre in expected_genres
+        if int(counts.get(genre, 0)) < 7
+    }
+    if insufficient:
+        details = ", ".join(
+            f"{genre}: {count}" for genre, count in insufficient.items()
+        )
+        raise DatasetValidationError(
+            "At least seven distinct original tracks are required for every "
+            "target genre. Insufficient classes: " + details
+        )
+
+
 def split_by_track(
     metadata: pd.DataFrame,
     random_seed: int = 42,
