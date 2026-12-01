@@ -120,3 +120,20 @@ The command writes `data/external/mtg-candidate-review.csv` and `data/external/m
 The screening groups exact license URLs into preliminary families. It includes BY, BY-SA, BY-NC, and BY-NC-SA recordings as candidates for human review; it excludes ND, Art Libre, and unrecognized license families from the initial candidate CSV. It also excludes tracks with no exact mapped genre or more than one mapped genre. This is a conservative project screening rule, not a legal determination that a license is suitable. Review each exact license version and its conditions before adding it to the importer's explicit `--allowed-license` arguments. The dataset's non-commercial research restriction remains applicable to the entire collection.
 
 The candidate report does not download audio, approve licenses, modify the training manifest, or create a legal clearance record. Preserve attribution and comply with any applicable share-alike obligations when preparing derived materials.
+
+
+### MTG-Jamendo diversity audit and shortlist
+
+After generating the preliminary candidate inventory, run:
+
+```powershell
+python -m ai.src.data.audit_mtg_selection
+```
+
+The command reads `data/external/mtg-candidate-review.csv` and writes:
+- `data/external/mtg-selection-shortlist.csv`
+- `data/external/mtg-selection-audit.json`
+
+The audit reports per-genre candidate counts, distinct artists and albums, duration minimum/median/maximum, and counts by exact license URL. It creates a deterministic research shortlist capped at 500 tracks per genre and 5 tracks per artist within each genre by default. Adjust these limits with `--max-per-genre` and `--max-per-artist`.
+
+This is a diversity-oriented sampling aid, not a training-ready dataset. Every exact license URL/version and its attribution/share-alike conditions still requires human review. The shortlist does not authorize downloading or training, and the dataset's non-commercial academic research restriction remains applicable. All outputs stay in ignored `data/external/`; do not commit them.
