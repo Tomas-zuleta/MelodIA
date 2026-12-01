@@ -109,19 +109,29 @@ def build_acmus_manifest(
             skipped["unmapped_genre"] += 1
             continue
 
-        original_file = str(row[columns["original file"]]).strip()
-        collection = str(row[columns["collection"]]).strip()
+        raw_original_file = row[columns["original file"]]
+        raw_collection = row[columns["collection"]]
+        if pd.isna(raw_original_file) or pd.isna(raw_collection):
+            skipped["missing_track_identity"] += 1
+            continue
+
+        original_file = str(raw_original_file).strip()
+        collection = str(raw_collection).strip()
         if (
             not original_file
             or not collection
-            or original_file.casefold() in {"nan", "unknown", "n/a"}
-            or collection.casefold() in {"nan", "unknown", "n/a"}
+            or original_file.casefold() in {"nan", "none", "unknown", "n/a"}
+            or collection.casefold() in {"nan", "none", "unknown", "n/a"}
         ):
             skipped["missing_track_identity"] += 1
             continue
 
-        file_name = str(row[columns["file name"]]).strip()
-        if not file_name or file_name.casefold() == "nan":
+        raw_file_name = row[columns["file name"]]
+        if pd.isna(raw_file_name):
+            skipped["missing_audio"] += 1
+            continue
+        file_name = str(raw_file_name).strip()
+        if not file_name or file_name.casefold() in {"nan", "none"}:
             skipped["missing_audio"] += 1
             continue
 
