@@ -1,8 +1,8 @@
 {
-  "genre---rock": "rock",
-  "genre---pop": "pop",
   "genre---hiphop": "hip_hop",
-  "genre---electronic": "electronica",
+  "genre---pop": "pop",
+  "genre---rock": "rock",
+  "genre---electronica": "electronica",
   "genre---jazz": "jazz",
   "genre---rnb": "rnb"
 }
