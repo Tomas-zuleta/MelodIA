@@ -57,3 +57,10 @@ def test_mtg_license_loader_normalizes_track_ids_and_rejects_duplicates(tmp_path
         handle.write("1376256,CC BY 4.0\n")
     with pytest.raises(ValueError, match="Duplicate license"):
         load_track_licenses(licenses)
+
+
+def test_mtg_import_rejects_windows_style_path_traversal(tmp_path):
+    rows = [dict(make_rows()[0], path="..\\outside.mp3")]
+    with pytest.raises(ValueError, match="Unsafe MTG audio path"):
+        build_mtg_manifest(rows, tmp_path, {"1376256":"CC BY 4.0"}, {"CC BY 4.0"},
+                           {"genre---rock":"rock"}, accept_noncommercial_research=True)
