@@ -30,6 +30,14 @@ python -m pip install -r ai/requirements.txt
 python -m pip install -r ai/requirements-dev.txt
 ```
 
+Audit the dataset manifest after populating it with licensed audio:
+
+```bash
+python -m ai.src.data.audit_dataset --metadata ai/dataset/metadata_template.csv --output ai/reports/dataset_audit.json
+```
+
+The audit checks referenced audio files by default and reports per-class track counts plus grouped train/validation/test coverage. Use `--skip-file-check` only for a metadata-only review.
+
 Run the AI unit tests from the repository root:
 
 ```bash
@@ -42,7 +50,8 @@ python -m pytest ai/tests -q
 - `src/config.py` centralizes the approved audio dimensions, split ratios, paths, and class list.
 - `dataset/metadata_template.csv` defines the minimum dataset manifest, including original track identity and provenance/license fields.
 - `DATASET_SOURCES.md` documents candidate international and Colombian datasets, licensing caveats, and the curation workflow.
-- `src/data/split_dataset.py` validates metadata and creates deterministic, approximately 70/15/15 partitions grouped by original `track_id`; all segments from one recording stay in the same partition.
+- `src/data/split_dataset.py` validates metadata, requires at least seven distinct original tracks per target genre, and creates deterministic, stratified approximately 70/15/15 partitions over original `track_id`; all segments from one recording stay together, and every represented genre appears in each partition. Each genre needs at least seven distinct original tracks.
+- `src/data/audit_dataset.py` provides a pre-training CLI to verify provenance, canonical labels, audio file paths, per-class track counts, and split coverage.
 - `src/preprocessing.py` validates mono waveforms, enforces the ten-second minimum before padding, resamples to 22,050 Hz, crops to thirty seconds, zero-pads shorter valid recordings, and creates the expected log-Mel tensor.
 - `src/models/cnn.py` builds the initial CNN baseline with three convolutional blocks and a twenty-class softmax output. Its hyperparameters are starting values and must be tuned using validation data only.
 - `src/training/train.py` loads the manifest, performs the grouped split before reading audio, extracts log-Mel tensors, trains the CNN with early stopping and learning-rate reduction, and saves the Keras model.
@@ -50,7 +59,7 @@ python -m pytest ai/tests -q
 - `src/features.py` extracts fixed-length MFCC, chroma, spectral, zero-crossing, RMS, and tempo features for the Random Forest baseline, excluding artificial padding.
 - `src/models/random_forest.py` defines the comparison classifier; `src/training/train_random_forest.py` trains it on the training tracks and reports held-out test metrics.
 - `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON.
-- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, CNN architecture, inference, evaluation metrics, and Random Forest feature extraction.
+- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, dataset auditing, CNN architecture, inference, evaluation metrics, and Random Forest feature extraction.
 
 The log-Mel implementation currently converts Mel power to decibels with a fixed reference of 1.0 and does not apply additional per-example scaling. The final normalization and silence-detection policies remain pending team approval and must be kept consistent with the backend.
 
@@ -58,7 +67,7 @@ The log-Mel implementation currently converts Mel power to decibels with a fixed
 
 Create one row per audio segment in `dataset/metadata_template.csv`. Reuse the same `track_id` for every segment extracted from one original recording. The `genre` value must be one of the identifiers in `labels.json`. Record the dataset name, source, and license so that provenance can be reviewed before training. Do not add unlicensed or unverified recordings.
 
-Use `split_by_track(metadata)` from `src/data/split_dataset.py` to create train, validation, and test dataframes. The split is approximate by track count, deterministic for a fixed seed, and prevents the same `track_id` from crossing partitions. Review per-genre coverage and counts before training; do not assume every genre is adequately represented. At least four distinct original tracks are required to construct non-empty splits, but a substantially larger and diverse collection is necessary for meaningful model evaluation.
+Use `split_by_track(metadata)` from `src/data/split_dataset.py` to create train, validation, and test dataframes. A seven-fold stratified split over unique original tracks assigns five folds to training and one each to validation and test, approximating 70/15/15. No `track_id` can cross partitions, and every class present in the manifest is represented in all three partitions. Each of the twenty canonical genres must have at least seven distinct original tracks; training and auditing reject missing classes or smaller per-class collections. Seven tracks per class is only a technical minimum for splitting, not a recommendation for robust model quality.
 
 ## Training
 

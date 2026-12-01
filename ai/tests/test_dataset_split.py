@@ -8,6 +8,7 @@ from ai.src.data.split_dataset import (
     split_by_track,
     validate_metadata,
     validate_provenance,
+    validate_genre_coverage,
 )
 
 
@@ -122,3 +123,27 @@ def test_rejects_unverified_license_placeholder() -> None:
 
     with pytest.raises(DatasetValidationError, match="verified value"):
         validate_provenance(metadata)
+
+
+
+def test_genre_coverage_rejects_missing_canonical_classes() -> None:
+    metadata = build_metadata()
+    metadata["dataset_name"] = "Approved Dataset"
+    metadata["source"] = "https://example.org/dataset"
+    metadata["license"] = "CC BY 4.0"
+
+    with pytest.raises(DatasetValidationError, match="missing required MelodIA genres"):
+        validate_genre_coverage(metadata, ["genre_0", "genre_missing"])
+
+
+def test_genre_coverage_requires_seven_original_tracks_per_class() -> None:
+    metadata = pd.DataFrame(
+        {
+            "track_id": [f"rock-{index}" for index in range(6)],
+            "file_path": [f"audio/rock-{index}.wav" for index in range(6)],
+            "genre": ["rock"] * 6,
+        }
+    )
+
+    with pytest.raises(DatasetValidationError, match="At least seven distinct"):
+        validate_genre_coverage(metadata, ["rock"])

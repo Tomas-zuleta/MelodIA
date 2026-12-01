@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import ARTIFACTS_DIR, GENRES, RANDOM_SEED
-from ..data.split_dataset import split_by_track, validate_metadata, validate_provenance
+from ..data.split_dataset import split_by_track, validate_metadata, validate_provenance, validate_genre_coverage
 from ..evaluation.metrics import calculate_classification_metrics, save_evaluation_report
 from ..features import extract_numeric_features
 from ..models.random_forest import build_random_forest
@@ -62,6 +62,7 @@ def train_random_forest(
     metadata = pd.read_csv(metadata_path)
     validate_metadata(metadata)
     validate_provenance(metadata)
+    validate_genre_coverage(metadata, GENRES)
     unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(GENRES))
     if unknown_genres:
         raise ValueError(
