@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pandas as pd
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import StratifiedKFold
 
 REQUIRED_COLUMNS = {"track_id", "file_path", "genre"}
 
@@ -54,37 +54,41 @@ def split_by_track(
     metadata: pd.DataFrame,
     random_seed: int = 42,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Split metadata into approximately 70/15/15 sets without track leakage.
+    """Create approximately 70/15/15 stratified splits without track leakage.
 
-    GroupShuffleSplit partitions original track identifiers rather than rows.
-    The first split reserves approximately 30% of tracks; the reserved tracks
-    are then divided equally between validation and test sets.
+    A seven-fold stratified split is performed over unique original tracks,
+    not individual segments. Five folds form training data, one validation
+    fold and one test fold. Every segment from a track follows its track ID,
+    and every genre is represented in all three partitions.
     """
     validate_metadata(metadata)
 
-    groups = metadata["track_id"]
-    first_split = GroupShuffleSplit(
-        n_splits=1,
-        test_size=0.30,
+    tracks = metadata[["track_id", "genre"]].drop_duplicates("track_id").reset_index(drop=True)
+    tracks_per_genre = tracks.groupby("genre")["track_id"].nunique()
+    insufficient = tracks_per_genre[tracks_per_genre < 7]
+    if not insufficient.empty:
+        details = ", ".join(
+            f"{genre}: {count}" for genre, count in insufficient.items()
+        )
+        raise DatasetValidationError(
+            "At least seven distinct original tracks per genre are required "
+            "for stratified train/validation/test partitions. "
+            f"Insufficient classes: {details}"
+        )
+
+    splitter = StratifiedKFold(
+        n_splits=7,
+        shuffle=True,
         random_state=random_seed,
     )
-    train_indices, remainder_indices = next(
-        first_split.split(metadata, groups=groups)
-    )
+    folds = list(splitter.split(tracks["track_id"], tracks["genre"]))
+    validation_track_ids = set(tracks.iloc[folds[5][1]]["track_id"])
+    test_track_ids = set(tracks.iloc[folds[6][1]]["track_id"])
+    train_track_ids = set(tracks["track_id"]) - validation_track_ids - test_track_ids
 
-    remainder = metadata.iloc[remainder_indices]
-    second_split = GroupShuffleSplit(
-        n_splits=1,
-        test_size=0.50,
-        random_state=random_seed + 1,
-    )
-    validation_relative, test_relative = next(
-        second_split.split(remainder, groups=remainder["track_id"])
-    )
-
-    train = metadata.iloc[train_indices].copy()
-    validation = remainder.iloc[validation_relative].copy()
-    test = remainder.iloc[test_relative].copy()
+    train = metadata[metadata["track_id"].isin(train_track_ids)].copy()
+    validation = metadata[metadata["track_id"].isin(validation_track_ids)].copy()
+    test = metadata[metadata["track_id"].isin(test_track_ids)].copy()
 
     train_tracks = set(train["track_id"])
     validation_tracks = set(validation["track_id"])
@@ -94,6 +98,15 @@ def split_by_track(
         raise RuntimeError("Track leakage detected between training and holdout sets.")
     if validation_tracks & test_tracks:
         raise RuntimeError("Track leakage detected between validation and test sets.")
+
+    expected_genres = set(tracks["genre"])
+    for name, partition in (("train", train), ("validation", validation), ("test", test)):
+        missing_genres = expected_genres - set(partition["genre"])
+        if missing_genres:
+            raise RuntimeError(
+                f"Stratified {name} partition is missing genres: "
+                + ", ".join(sorted(missing_genres))
+            )
 
     return (
         train.reset_index(drop=True),
