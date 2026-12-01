@@ -85,6 +85,10 @@ def train_random_forest(
     model.fit(x_train, y_train)
     predictions = model.predict(x_test)
     metrics = calculate_classification_metrics(y_test, predictions, GENRES)
+    metrics["evaluation_track_ids"] = sorted(
+        test_df["track_id"].astype(str).unique().tolist()
+    )
+    metrics["random_seed"] = int(random_seed)
 
     destination = Path(model_path) if model_path else ARTIFACTS_DIR / "melodia_random_forest.joblib"
     destination = destination.expanduser().resolve()
