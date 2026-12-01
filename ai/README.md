@@ -33,7 +33,7 @@ python -m pip install -r ai/requirements-dev.txt
 After downloading and extracting the FMA metadata and an audio subset, index only the tracks whose exact license has been reviewed and approved by the team. For example, if the team has explicitly approved the exact license value shown in the metadata:
 
 ```bash
-python -m ai.src.data.import_fma --metadata data/fma_metadata/tracks.csv --audio-dir data/fma_small --manifest ai/dataset/metadata_template.csv --allowed-license "CC BY 4.0"
+python -m ai.src.data.import_fma --metadata data/fma_metadata/tracks.csv --audio-dir data/fma_small --manifest ai/dataset/metadata_template.csv --allowed-license "<exact value copied from an individually reviewed track.license field>"
 ```
 
 Repeat `--allowed-license` for each separately approved license. The importer does not download audio, does not infer licenses, and maps only the exact FMA genre names configured in `src/data/import_fma.py` by default. Use `--genre-map` with a reviewed JSON mapping to add other source genres. The default mapping covers only Hip-Hop, Pop, Rock, and Electronic; it does not supply the Colombian classes or all twenty project genres.
