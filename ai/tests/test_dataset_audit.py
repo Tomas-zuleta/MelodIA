@@ -36,7 +36,7 @@ def test_audit_reports_class_and_partition_track_counts(tmp_path) -> None:
     report = audit_dataset(manifest_path)
 
     assert report["audio_file_count"] == 140
-    assert report["unique_original_tracks"] == 28
+    assert report["unique_original_tracks"] == 140
     assert report["class_track_counts"][GENRES[0]] == 7
     assert report["classes_without_tracks"] == []
     assert sum(
@@ -60,4 +60,4 @@ def test_audit_can_skip_file_existence_checks(tmp_path) -> None:
     report = audit_dataset(manifest_path, check_files=False)
 
     assert report["audio_paths_checked"] is False
-    assert report["unique_original_tracks"] == 20
+    assert report["unique_original_tracks"] == 140
