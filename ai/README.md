@@ -147,3 +147,27 @@ The returned dictionary contains `genre`, `confidence`, and `probabilities`. The
 Do not commit raw audio, processed audio collections, trained model binaries, or large generated reports without reviewing their license, size, and repository policy. Keep local dataset and artifact contents out of Git unless the team explicitly approves a specific deliverable.
 
 Never invent dataset counts, labels, training metrics, or model performance. The proposed 80% accuracy is a target to evaluate, not a guaranteed result.
+
+### MTG-Jamendo (optional, non-commercial research only)
+
+MTG-Jamendo contains more than 55,000 tracks and genre/instrument/mood tags. Its metadata is CC BY-NC-SA 4.0, while each audio recording has an individual license listed by the dataset maintainers. The dataset is explicitly restricted to non-commercial research and academic use. Any commercial use requires prior written authorization from Jamendo S.A.; do not use this corpus for a commercial MelodIA deployment without that authorization.
+
+Download only the metadata and the audio subset you have storage for. The official `raw_30s/audio-low` collection is approximately 156 GB; full-quality audio is approximately 508 GB. Keep the original `audio_licenses.txt` file with the downloaded source material.
+
+The importer expects a reviewed CSV extracted from the official license file, with these required columns:
+
+```csv
+track_id,license
+1376256,CC BY 4.0
+1376257,CC BY-NC 4.0
+```
+
+These values are illustrative only, not license approval. Preserve each exact license value and add only values the team has reviewed and approved. Also create a JSON map using exact source tags; never map a broad tag such as `genre---latin` to salsa, bachata, or reggaeton without specific annotation evidence. A starter map is provided at `dataset/mtg_genre_map.example.json` and must be reviewed before use.
+
+Example command (run only after the non-commercial restriction and each selected audio license have been reviewed):
+
+```bash
+python -m ai.src.data.import_mtg_jamendo --metadata path/to/autotagging_genre.tsv --audio-dir path/to/raw_30s/audio-low --licenses path/to/reviewed_audio_licenses.csv --genre-map ai/dataset/mtg_genre_map.example.json --manifest ai/dataset/metadata_template.csv --allowed-license "EXACT APPROVED LICENSE VALUE" --accept-noncommercial-research
+```
+
+Repeat `--allowed-license` for every individually approved license value. The importer does not download audio, infer genres, or infer permissions. It rejects tracks with missing/unapproved licenses, ambiguous mapped genres, missing audio, and unsafe paths.
