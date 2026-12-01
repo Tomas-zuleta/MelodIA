@@ -98,3 +98,27 @@ def test_accepts_complete_dataset_provenance() -> None:
     metadata["license"] = "CC BY 4.0"
 
     validate_provenance(metadata)
+
+
+
+def test_rejects_too_few_distinct_original_tracks() -> None:
+    metadata = pd.DataFrame(
+        {
+            "track_id": ["track-1", "track-2", "track-3"],
+            "file_path": ["one.wav", "two.wav", "three.wav"],
+            "genre": ["rock", "pop", "jazz"],
+        }
+    )
+
+    with pytest.raises(DatasetValidationError, match="At least four distinct"):
+        validate_metadata(metadata)
+
+
+def test_rejects_unverified_license_placeholder() -> None:
+    metadata = build_metadata()
+    metadata["dataset_name"] = "Approved Dataset"
+    metadata["source"] = "https://example.org/dataset"
+    metadata["license"] = "unverified"
+
+    with pytest.raises(DatasetValidationError, match="verified value"):
+        validate_provenance(metadata)
