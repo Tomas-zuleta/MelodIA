@@ -56,6 +56,10 @@ def evaluate_cnn_model(
 
     predictions = np.argmax(probabilities, axis=1)
     metrics = calculate_classification_metrics(y_test, predictions, GENRES)
+    metrics["evaluation_track_ids"] = sorted(
+        test_df["track_id"].astype(str).unique().tolist()
+    )
+    metrics["random_seed"] = int(random_seed)
 
     destination = (
         Path(report_path)
