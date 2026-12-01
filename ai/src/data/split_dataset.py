@@ -93,3 +93,30 @@ def split_by_track(
         validation.reset_index(drop=True),
         test.reset_index(drop=True),
     )
+
+
+PROVENANCE_COLUMNS = {"dataset_name", "source", "license"}
+
+
+def validate_provenance(metadata: pd.DataFrame) -> None:
+    """Require dataset origin and license details before model training."""
+    missing_columns = PROVENANCE_COLUMNS.difference(metadata.columns)
+    if missing_columns:
+        missing = ", ".join(sorted(missing_columns))
+        raise DatasetValidationError(
+            f"Missing required dataset provenance columns: {missing}"
+        )
+
+    provenance = metadata[list(PROVENANCE_COLUMNS)]
+    if provenance.isna().any().any():
+        raise DatasetValidationError(
+            "dataset_name, source, and license must not contain missing values."
+        )
+
+    empty_values = provenance.astype(str).apply(
+        lambda column: column.str.strip() == ""
+    )
+    if empty_values.any().any():
+        raise DatasetValidationError(
+            "dataset_name, source, and license must not contain empty values."
+        )
