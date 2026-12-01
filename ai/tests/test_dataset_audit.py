@@ -11,7 +11,7 @@ def make_manifest(tmp_path, missing_file: bool = False) -> pd.DataFrame:
     rows = []
     selected_genres = GENRES[:4]
     for genre_index, genre in enumerate(selected_genres):
-        for track_index in range(5):
+        for track_index in range(7):
             track_id = f"{genre}-{track_index}"
             audio_path = tmp_path / f"{track_id}.wav"
             if not (missing_file and track_index == 0 and genre_index == 0):
@@ -35,13 +35,13 @@ def test_audit_reports_class_and_partition_track_counts(tmp_path) -> None:
 
     report = audit_dataset(manifest_path)
 
-    assert report["audio_file_count"] == 20
-    assert report["unique_original_tracks"] == 20
-    assert report["class_track_counts"][GENRES[0]] == 5
+    assert report["audio_file_count"] == 28
+    assert report["unique_original_tracks"] == 28
+    assert report["class_track_counts"][GENRES[0]] == 7
     assert report["classes_without_tracks"] == list(GENRES[4:])
     assert sum(
         partition["tracks"] for partition in report["partitions"].values()
-    ) == 20
+    ) == 28
 
 
 def test_audit_rejects_missing_audio_files(tmp_path) -> None:
