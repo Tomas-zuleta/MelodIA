@@ -46,7 +46,7 @@ python -m pytest ai/tests -q
 - `src/models/cnn.py` builds the initial CNN baseline with three convolutional blocks and a twenty-class softmax output. Its hyperparameters are starting values and must be tuned using validation data only.
 - `src/training/train.py` loads the manifest, performs the grouped split before reading audio, extracts log-Mel tensors, trains the CNN with early stopping and learning-rate reduction, and saves the Keras model.
 - `src/prediction.py` exposes the backend-facing `predict_log_mel` interface, validates input/output dimensions, preserves canonical label order, and reports a missing model instead of fabricating predictions.
-- `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON.
+- `src/features.py` extracts fixed-length MFCC, chroma, spectral, zero-crossing, RMS, and tempo features for the Random Forest baseline, excluding artificial padding.\n- `src/models/random_forest.py` defines the comparison classifier; `src/training/train_random_forest.py` trains it on the training tracks and reports held-out test metrics.\n- `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON.
 - `tests/` contains unit tests for waveform preparation, grouped dataset splitting, CNN architecture, inference, and evaluation metrics.
 
 The log-Mel implementation currently converts Mel power to decibels with a fixed reference of 1.0 and does not apply additional per-example scaling. The final normalization and silence-detection policies remain pending team approval and must be kept consistent with the backend.
@@ -65,7 +65,7 @@ After adding licensed audio files and completing the metadata manifest, run this
 python -m ai.src.training.train --metadata ai/dataset/metadata_template.csv --epochs 50 --batch-size 16
 ```
 
-The default output is `ai/artifacts/melodia_cnn.keras`. The artifacts directory is ignored by Git; do not commit model binaries unless the team explicitly approves a specific deliverable. Training requires enough distinct original tracks to populate all three partitions. The script uses validation loss for early stopping and learning-rate scheduling. It does not use the test partition to select model weights.
+The default output is `ai/artifacts/melodia_cnn.keras`. The artifacts directory is ignored by Git; do not commit model binaries unless the team explicitly approves a specific deliverable. Training requires enough distinct original tracks to populate all three partitions. The script uses validation loss for early stopping and learning-rate scheduling. It does not use the test partition to select model weights.\n\nTrain the Random Forest comparison baseline with:\n\n```bash\npython -m ai.src.training.train_random_forest --metadata ai/dataset/metadata_template.csv --estimators 300\n```\n\nThe baseline model is saved as `ai/artifacts/melodia_random_forest.joblib`. Its held-out test metrics are written to `ai/reports/random_forest_metrics.json`; generated reports are ignored by Git. Compare the baseline and CNN using the same track-level split and report macro F1 alongside accuracy.
 
 ## Inference contract
 
