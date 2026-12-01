@@ -30,13 +30,21 @@ python -m pip install -r ai/requirements.txt
 python -m pip install -r ai/requirements-dev.txt
 ```
 
+After downloading and extracting the FMA metadata and an audio subset, index only the tracks whose exact license has been reviewed and approved by the team. For example, if the team has explicitly approved the exact license value shown in the metadata:
+
+```bash
+python -m ai.src.data.import_fma --metadata data/fma_metadata/tracks.csv --audio-dir data/fma_small --manifest ai/dataset/metadata_template.csv --allowed-license "CC BY 4.0"
+```
+
+Repeat `--allowed-license` for each separately approved license. The importer does not download audio, does not infer licenses, and maps only the exact FMA genre names configured in `src/data/import_fma.py` by default. Use `--genre-map` with a reviewed JSON mapping to add other source genres. The default mapping covers only Hip-Hop, Pop, Rock, and Electronic; it does not supply the Colombian classes or all twenty project genres.
+
 Audit the dataset manifest after populating it with licensed audio:
 
 ```bash
 python -m ai.src.data.audit_dataset --metadata ai/dataset/metadata_template.csv --output ai/reports/dataset_audit.json
 ```
 
-The audit checks referenced audio files by default and reports per-class track counts plus grouped train/validation/test coverage. Use `--skip-file-check` only for a metadata-only review.
+The audit checks referenced audio files by default and reports per-class track counts plus grouped train/validation/test coverage. The current FMA import mapping is only a partial source for the target labels, so additional reviewed Colombian and international collections are still required. Use `--skip-file-check` only for a metadata-only review.
 
 Run the AI unit tests from the repository root:
 
@@ -52,6 +60,7 @@ python -m pytest ai/tests -q
 - `DATASET_SOURCES.md` documents candidate international and Colombian datasets, licensing caveats, and the curation workflow.
 - `src/data/split_dataset.py` validates metadata, requires at least seven distinct original tracks per target genre, and creates deterministic, stratified approximately 70/15/15 partitions over original `track_id`; all segments from one recording stay together, and every represented genre appears in each partition. Each genre needs at least seven distinct original tracks.
 - `src/data/audit_dataset.py` provides a pre-training CLI to verify provenance, canonical labels, audio file paths, per-class track counts, and split coverage.
+- `src/data/import_fma.py` indexes locally downloaded FMA audio into the manifest only when its exact license is allow-listed, its genre has an explicit canonical mapping, and the referenced MP3 exists.
 - `src/preprocessing.py` validates mono waveforms, enforces the ten-second minimum before padding, resamples to 22,050 Hz, crops to thirty seconds, zero-pads shorter valid recordings, and creates the expected log-Mel tensor.
 - `src/models/cnn.py` builds the initial CNN baseline with three convolutional blocks and a twenty-class softmax output. Its hyperparameters are starting values and must be tuned using validation data only.
 - `src/training/train.py` loads the manifest, performs the grouped split before reading audio, extracts log-Mel tensors, trains the CNN with early stopping and learning-rate reduction, and saves the Keras model.
