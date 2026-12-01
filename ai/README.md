@@ -76,8 +76,8 @@ python -m pytest ai/tests -q
 - `src/prediction.py` exposes the backend-facing `predict_log_mel` interface, validates input/output dimensions, preserves canonical label order, and reports a missing model instead of fabricating predictions.
 - `src/features.py` extracts fixed-length MFCC, chroma, spectral, zero-crossing, RMS, and tempo features for the Random Forest baseline, excluding artificial padding.
 - `src/models/random_forest.py` defines the comparison classifier; `src/training/train_random_forest.py` trains it on the training tracks and reports held-out test metrics.
-- `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON.
-- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, dataset auditing, CNN architecture, inference, evaluation metrics, and Random Forest feature extraction.
+- `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON. `src/evaluation/compare_models.py` verifies identical test track IDs, label order, and split seed before comparing CNN and Random Forest reports.
+- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, dataset auditing, FMA and ACMUS importers, CNN architecture, inference, evaluation metrics, model comparison, and Random Forest feature extraction.
 
 The log-Mel implementation currently converts Mel power to decibels with a fixed reference of 1.0 and does not apply additional per-example scaling. The final normalization and silence-detection policies remain pending team approval and must be kept consistent with the backend.
 
@@ -111,7 +111,13 @@ Train the Random Forest comparison baseline with:
 python -m ai.src.training.train_random_forest --metadata ai/dataset/metadata_template.csv --estimators 300
 ```
 
-The baseline model is saved as `ai/artifacts/melodia_random_forest.joblib`. Its held-out test metrics are written to `ai/reports/random_forest_metrics.json`; generated reports are ignored by Git. Compare the baseline and CNN using the same track-level split and report macro F1 alongside accuracy.
+The baseline model is saved as `ai/artifacts/melodia_random_forest.joblib`. Its held-out test metrics are written to `ai/reports/random_forest_metrics.json`; generated reports are ignored by Git. Both evaluation reports record their exact original test track IDs and split seed. Compare the models only after both runs complete successfully:
+
+```bash
+python -m ai.src.evaluation.compare_models --cnn-report ai/reports/cnn_metrics.json --random-forest-report ai/reports/random_forest_metrics.json --output ai/reports/model_comparison.json
+```
+
+The comparison command refuses reports with different class order, split seeds, or original test recordings. It reports accuracy, macro F1, and the CNN-minus-baseline differences without changing the production model selection.
 
 ## Inference contract
 
