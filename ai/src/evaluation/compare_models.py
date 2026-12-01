@@ -38,7 +38,13 @@ def compare_evaluation_reports(
     forest = _load_report(random_forest_report_path, "Random Forest")
 
     for name, report in (("CNN", cnn), ("Random Forest", forest)):
-        for field in ("accuracy", "macro_f1", "class_names", "evaluation_track_ids"):
+        for field in (
+            "accuracy",
+            "macro_f1",
+            "class_names",
+            "evaluation_track_ids",
+            "random_seed",
+        ):
             if field not in report:
                 raise EvaluationComparisonError(
                     f"The {name} report is missing required field: {field}."
@@ -49,6 +55,19 @@ def compare_evaluation_reports(
                 raise EvaluationComparisonError(
                     f"The {name} report contains an invalid {metric} value."
                 )
+
+        if not isinstance(report["class_names"], list) or len(report["class_names"]) < 2:
+            raise EvaluationComparisonError(
+                f"The {name} report contains an invalid class_names list."
+            )
+        if not isinstance(report["evaluation_track_ids"], list) or not report["evaluation_track_ids"]:
+            raise EvaluationComparisonError(
+                f"The {name} report must include a non-empty evaluation_track_ids list."
+            )
+        if not isinstance(report["random_seed"], int):
+            raise EvaluationComparisonError(
+                f"The {name} report must include an integer random_seed."
+            )
 
     if cnn["class_names"] != forest["class_names"]:
         raise EvaluationComparisonError(
