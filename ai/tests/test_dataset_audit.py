@@ -41,7 +41,7 @@ def test_audit_reports_class_and_partition_track_counts(tmp_path) -> None:
     assert report["classes_without_tracks"] == []
     assert sum(
         partition["tracks"] for partition in report["partitions"].values()
-    ) == 28
+    ) == 140
 
 
 def test_audit_rejects_missing_audio_files(tmp_path) -> None:

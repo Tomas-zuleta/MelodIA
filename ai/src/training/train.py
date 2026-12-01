@@ -107,6 +107,7 @@ def train_model(
     metadata = pd.read_csv(metadata_path)
     validate_metadata(metadata)
     validate_provenance(metadata)
+    validate_genre_coverage(metadata, GENRES)
     unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(GENRES))
     if unknown_genres:
         raise ValueError(
