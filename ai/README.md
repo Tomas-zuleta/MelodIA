@@ -1,17 +1,115 @@
-# IA y datos — Integrante 3
+# MelodIA AI Module
 
-Módulo independiente de preparación de datos, entrenamiento y evaluación.
+This module owns the music dataset workflow, audio feature preparation, model training, evaluation, and inference artifacts.
 
-## Responsabilidades
+## Responsibilities
 
-- Revisar licencias, procedencia, calidad y etiquetas de datasets autorizados.
-- Incluir los géneros internacionales y colombianos definidos en las especificaciones.
-- Separar entrenamiento/validación/prueba aproximadamente 70/15/15 por canción, evitando fuga entre conjuntos.
-- Implementar preprocesamiento idéntico al acordado con backend.
-- Entrenar CNN con TensorFlow/Keras usando espectrogramas log-Mel.
-- Entrenar Random Forest con características numéricas como modelo de referencia.
-- Evaluar ambos modelos sobre las mismas canciones de prueba.
-- Documentar accuracy, precision, recall, F1-score, F1 macro y matrices de confusión.
-- Entregar el modelo CNN `.keras`, etiquetas y configuración de preprocesamiento.
+- Verify dataset provenance, licenses, quality, and genre labels before use.
+- Support the twenty approved international and Colombian music genres.
+- Split data approximately 70/15/15 by original song or recording identity to prevent data leakage.
+- Use the same audio preprocessing configuration for training and inference.
+- Train a CNN with TensorFlow/Keras as the production classifier.
+- Train Random Forest with numeric audio features as a comparison baseline only.
+- Evaluate models on the same held-out test recordings.
+- Report accuracy, precision, recall, F1-score, macro F1, and confusion matrices.
+- Deliver the trained CNN in `.keras` format together with ordered labels and preprocessing configuration.
 
-No inventar métricas ni afirmar que se alcanzó la meta del 80 % sin evaluación real. Los datos y modelos generados localmente no se deben subir al repositorio salvo autorización y revisión de tamaño/licencia.
+## Setup
+
+From the repository root:
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\\Scripts\\Activate.ps1
+# macOS/Linux:
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -r ai/requirements.txt
+python -m pip install -r ai/requirements-dev.txt
+```
+
+Run the AI unit tests from the repository root:
+
+```bash
+python -m pytest ai/tests -q
+```
+
+## Current implementation
+
+- `labels.json` is the canonical ordered list of genre identifiers. Do not reorder it after training a model unless the model and all associated artifacts are rebuilt.
+- `src/config.py` centralizes the approved audio dimensions, split ratios, paths, and class list.
+- `dataset/metadata_template.csv` defines the minimum dataset manifest, including original track identity and provenance/license fields.
+- `src/data/split_dataset.py` validates metadata and creates deterministic, approximately 70/15/15 partitions grouped by original `track_id`; all segments from one recording stay in the same partition.
+- `src/preprocessing.py` validates mono waveforms, enforces the ten-second minimum before padding, resamples to 22,050 Hz, crops to thirty seconds, zero-pads shorter valid recordings, and creates the expected log-Mel tensor.
+- `src/models/cnn.py` builds the initial CNN baseline with three convolutional blocks and a twenty-class softmax output. Its hyperparameters are starting values and must be tuned using validation data only.
+- `src/training/train.py` loads the manifest, performs the grouped split before reading audio, extracts log-Mel tensors, trains the CNN with early stopping and learning-rate reduction, and saves the Keras model.
+- `src/prediction.py` exposes the backend-facing `predict_log_mel` interface, validates input/output dimensions, preserves canonical label order, and reports a missing model instead of fabricating predictions.
+- `src/features.py` extracts fixed-length MFCC, chroma, spectral, zero-crossing, RMS, and tempo features for the Random Forest baseline, excluding artificial padding.
+- `src/models/random_forest.py` defines the comparison classifier; `src/training/train_random_forest.py` trains it on the training tracks and reports held-out test metrics.
+- `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON.
+- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, CNN architecture, inference, and evaluation metrics.
+
+The log-Mel implementation currently converts Mel power to decibels with a fixed reference of 1.0 and does not apply additional per-example scaling. The final normalization and silence-detection policies remain pending team approval and must be kept consistent with the backend.
+
+## Dataset manifest
+
+Create one row per audio segment in `dataset/metadata_template.csv`. Reuse the same `track_id` for every segment extracted from one original recording. The `genre` value must be one of the identifiers in `labels.json`. Record the dataset name, source, and license so that provenance can be reviewed before training. Do not add unlicensed or unverified recordings.
+
+Use `split_by_track(metadata)` from `src/data/split_dataset.py` to create train, validation, and test dataframes. The split is approximate by track count, deterministic for a fixed seed, and prevents the same `track_id` from crossing partitions. Review per-genre coverage and counts before training; do not assume every genre is adequately represented.
+
+## Training
+
+After adding licensed audio files and completing the metadata manifest, run this command from the repository root:
+
+```bash
+python -m ai.src.training.train --metadata ai/dataset/metadata_template.csv --epochs 50 --batch-size 16
+```
+
+The default output is `ai/artifacts/melodia_cnn.keras`. The artifacts directory is ignored by Git; do not commit model binaries unless the team explicitly approves a specific deliverable. Training requires enough distinct original tracks to populate all three partitions. The script uses validation loss for early stopping and learning-rate scheduling. It does not use the test partition to select model weights.
+
+Evaluate the trained CNN on the held-out test tracks with:
+
+```bash
+python -m ai.src.evaluation.evaluate_cnn --metadata ai/dataset/metadata_template.csv
+```
+
+This writes `ai/reports/cnn_metrics.json` and reports accuracy and macro F1. The test partition is not used for training or checkpoint selection.
+
+Train the Random Forest comparison baseline with:
+
+```bash
+python -m ai.src.training.train_random_forest --metadata ai/dataset/metadata_template.csv --estimators 300
+```
+
+The baseline model is saved as `ai/artifacts/melodia_random_forest.joblib`. Its held-out test metrics are written to `ai/reports/random_forest_metrics.json`; generated reports are ignored by Git. Compare the baseline and CNN using the same track-level split and report macro F1 alongside accuracy.
+
+## Inference contract
+
+The backend should pass the preprocessed tensor to:
+
+```python
+from ai.src.prediction import predict_log_mel
+
+result = predict_log_mel(log_mel)
+```
+
+The returned dictionary contains `genre`, `confidence`, and `probabilities`. The probability list follows the exact order in `labels.json`. The default model path is `ai/artifacts/melodia_cnn.keras`. A missing or incompatible model raises `ModelNotAvailableError`; no placeholder prediction is returned.
+
+## Audio input contract
+
+- Sample rate: 22,050 Hz.
+- Channels: mono.
+- Minimum original duration: 10 seconds, checked before zero-padding.
+- Maximum analyzed duration: the first 30 seconds.
+- Shorter valid recordings: zero-padded to 30 seconds.
+- Log-Mel: 128 Mel bands, FFT size 2,048, hop length 512, `center=True`.
+- Expected CNN tensor shape: `(128, 1292, 1)`.
+- Tempo estimation belongs to the backend and must use real audio only, excluding artificial padding.
+
+## Dataset and artifact policy
+
+Do not commit raw audio, processed audio collections, trained model binaries, or large generated reports without reviewing their license, size, and repository policy. Keep local dataset and artifact contents out of Git unless the team explicitly approves a specific deliverable.
+
+Never invent dataset counts, labels, training metrics, or model performance. The proposed 80% accuracy is a target to evaluate, not a guaranteed result.

@@ -2,45 +2,49 @@
 
 Responsable: integrante 3 (IA). Consumidor: integrante 2 (backend).
 
-## Entrega mínima
+## Interfaz implementada
 
-El módulo IA debe exponer una interfaz Python estable equivalente a:
+El módulo expone la función:
 
 ```python
-def predict_log_mel(log_mel):
-    """
-    Entrada:
-      log_mel: array NumPy float32 con forma (128, 1292, 1).
+from ai.src.prediction import predict_log_mel
 
-    Salida:
-      dict con:
-        genre: str
-        confidence: float entre 0 y 1
-        probabilities: lista de {"genre": str, "probability": float}
-    """
+result = predict_log_mel(log_mel)
 ```
 
-La función debe cargar/usar la CNN entrenada en formato .keras. No debe descargar audios ni conocer URLs; el backend se encarga de obtener y procesar el audio.
+Entrada:
+- `log_mel`: array NumPy convertible a `float32`, con forma exacta `(128, 1292, 1)`.
 
-## Artefactos que se entregan al backend
+Salida:
+- `genre`: identificador de género con mayor probabilidad.
+- `confidence`: probabilidad máxima, entre 0 y 1.
+- `probabilities`: lista de objetos `{"genre": str, "probability": float}`, en el orden canónico de `ai/labels.json`.
 
-- Modelo CNN en formato `.keras`.
-- Archivo de etiquetas que preserve exactamente el orden de clases usado durante entrenamiento.
-- Configuración de preprocesamiento y versión del modelo.
-- Dependencias y pasos de carga.
-- Métricas reales de evaluación y reporte.
+La función acepta opcionalmente `model_path` para pruebas o configuraciones alternativas. El backend no debe descargar audios ni pasar URLs al módulo IA; debe entregar el tensor log-Mel ya procesado.
 
-Random Forest se conserva para experimentación y comparación; no reemplaza a la CNN en el endpoint de producción.
+## Ubicación y artefactos
+
+- Implementación de inferencia: `ai/src/prediction.py`.
+- Modelo CNN: `ai/artifacts/melodia_cnn.keras`.
+- Etiquetas canónicas: `ai/labels.json`.
+- Configuración de dimensiones y audio: `ai/src/config.py`.
+- Dependencias: `ai/requirements.txt` (TensorFlow `>=2.16,<3.0`).
+- Métricas CNN: `ai/reports/cnn_metrics.json`, generadas por el evaluador después del entrenamiento.
+
+El modelo y los reportes generados permanecen fuera del control de versiones por defecto. No se debe asumir que el modelo existe antes de entrenarlo.
+
+## Errores
+
+- `InferenceInputError`: el tensor tiene dimensiones incorrectas o contiene valores no finitos.
+- `ModelNotAvailableError`: el modelo no existe, no puede cargarse o devuelve una salida incompatible.
+
+El backend debe convertir estos errores en respuestas API controladas. Nunca debe mostrar una predicción ficticia cuando el artefacto no esté disponible.
 
 ## Invariantes
 
-- Entrada de CNN: `(128, 1292, 1)`.
-- log-Mel de 128 bandas, FFT 2048, hop 512, center=True.
-- El mismo preprocesamiento y orden de clases en entrenamiento y predicción.
-- Probabilidades en rango [0, 1], suma aproximada 1.
-- `confidence` coincide con la probabilidad máxima.
-- No generar valores simulados si falta el modelo o sus etiquetas: informar indisponibilidad.
-
-## Definición pendiente antes de integrar
-
-El equipo debe acordar el nombre real del módulo Python, ubicación del artefacto, versión de TensorFlow/Keras y formato final del archivo de etiquetas. Documentar esos valores aquí antes de conectar la carga del modelo.
+- Entrada CNN: `(128, 1292, 1)`.
+- Log-Mel: 128 bandas Mel, FFT 2048, hop 512, `center=True`.
+- El mismo preprocesamiento y orden de clases deben usarse durante entrenamiento e inferencia.
+- Cada probabilidad debe estar en [0, 1] y la suma debe ser aproximadamente 1.
+- `confidence` debe coincidir con la probabilidad máxima.
+- CNN es el clasificador de producción; Random Forest es únicamente una referencia comparativa.

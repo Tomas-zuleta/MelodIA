@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "description": "Canonical class identifiers for the MelodIA music genre classifier. Keep this order consistent across datasets, training, evaluation, and inference.",
+  "classes": [
+    "hip_hop",
+    "trap",
+    "reggaeton",
+    "drill",
+    "pop",
+    "rock",
+    "electronica",
+    "jazz",
+    "musica_clasica",
+    "rnb",
+    "salsa",
+    "bachata",
+    "merengue",
+    "vallenato",
+    "cumbia",
+    "champeta",
+    "porro",
+    "bambuco",
+    "currulao",
+    "musica_popular_colombiana"
+  ]
+}
