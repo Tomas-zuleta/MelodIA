@@ -18,11 +18,13 @@ MelodIA currently defines twenty target classes in `labels.json`: ten internatio
 ### 2. ACMUS-MIR (Andean Colombian music)
 
 - Project: https://acmus-mir.github.io/acmus-mir/
-- Zenodo record: https://doi.org/10.5281/zenodo.3965447
-- The published record identifies a CC BY 4.0 dataset and documents annotated Colombian music segments from the Músicas Regionales Archive in Medellín.
-- The dataset is organized around rhythm, instrumental-format, and scale tasks. Its annotations include Colombian/Andean styles such as bambuco, pasillo, guabina, and others.
-- This is valuable for Colombian music research and possible supplementary evaluation, but it is not a ready-made, balanced twenty-genre classifier dataset. Verify the exact files and task annotations before mapping any segment to a MelodIA genre.
-- The published record describes hundreds of annotated segments and multi-gigabyte archives. Download only the subset needed after reviewing its structure and storage requirements.
+- Zenodo record: https://doi.org/10.5281/zenodo.3268961
+- The dataset contains 337 annotated segments selected from the Músicas Regionales Archive in Medellín. It is divided into rhythm, instrumental-format, and scale subsets.
+- The audio and annotations are released under CC BY-NC-SA 4.0. This is a non-commercial, share-alike license; use it only if the project's intended distribution and use comply with those terms.
+- The annotations include bambuco, cumbia, currulao, pasillo, guabina, and other genres. The importer maps only bambuco, cumbia, and currulao by default because those identifiers exist in MelodIA's canonical labels. Other labels require a carefully reviewed mapping and must not be guessed.
+- ACMUS-MIR is not a ready-made, balanced twenty-genre classifier dataset. Its subsets were designed for meter, instrumental-format, and scale research, so the clips are supplementary examples rather than sufficient training coverage.
+- The official file naming convention prefixes audio files with the subset identifier: `rh_`, `if_`, or `sc_`. Each segment's `Original file` and `Collection` annotations are used to group segments from the same source recording and prevent train/test leakage.
+- The importer requires an explicit `--accept-noncommercial-sharealike` flag. It does not download or redistribute audio.
 
 ### 3. Colombian bambuco supplementary collection
 
@@ -58,7 +60,7 @@ Do not use placeholders such as `unknown`, `unverified`, `TBD`, or `N/A` for pro
 ## Important limitations
 
 - FMA metadata licensing does not automatically grant rights to its audio files; artist-selected audio licenses govern each recording.
-- ACMUS-MIR is designed primarily for rhythm, instrumental format, and scale tasks, not as a balanced twenty-class genre corpus.
+- ACMUS-MIR is licensed CC BY-NC-SA 4.0 and designed primarily for rhythm, instrumental format, and scale tasks, not as a balanced twenty-class genre corpus. Its use must remain non-commercial and derivative datasets must comply with share-alike terms.
 - Small specialist collections are useful for carefully scoped supplementary evaluation, not for claiming broad model performance.
 - Never duplicate, relabel, or synthetically augment a small number of recordings and then count those copies as independent original tracks.
 - The proposed 80% accuracy is a project target, not a measured result or guarantee.
@@ -67,5 +69,17 @@ Do not use placeholders such as `unknown`, `unverified`, `TBD`, or `N/A` for pro
 
 - Defferrard et al., FMA: A Dataset For Music Analysis, ISMIR 2017: https://arxiv.org/abs/1612.01840
 - FMA repository and per-track audio license note: https://github.com/mdeff/fma
-- Mora-Ángel et al., ACMUS-MIR: An annotated data set of Andean Colombian music: https://doi.org/10.5281/zenodo.3965447
+- Mora-Ángel et al., ACMUS-MIR: An annotated data set of Andean Colombian music: https://doi.org/10.5281/zenodo.3268961
+- ACMUS-MIR official project and dataset description: https://acmus-mir.github.io/acmus-mir/
 - Sesquialtera in the Colombian bambuco supplementary data: https://doi.org/10.5281/zenodo.3829091
+
+
+## Importing ACMUS-MIR
+
+After downloading the official archive and extracting one subset, pass its annotation CSV and matching Audio folder to the importer. For example, the rhythm subset uses the `rh` prefix:
+
+```bash
+python -m ai.src.data.import_acmus --annotations "path/to/rhythm_set.csv" --audio-dir "path/to/Rhythm set/Audio" --set-prefix rh --manifest ai/dataset/metadata_template.csv --accept-noncommercial-sharealike
+```
+
+The instrumental-format and scale subsets use `--set-prefix if` and `--set-prefix sc`, respectively. The importer indexes only local audio files, retains the original-song identity across segments, and records the dataset's CC BY-NC-SA 4.0 license. Do not use this dataset if the project's intended use is commercial or cannot comply with share-alike obligations.
