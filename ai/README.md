@@ -65,7 +65,15 @@ After adding licensed audio files and completing the metadata manifest, run this
 python -m ai.src.training.train --metadata ai/dataset/metadata_template.csv --epochs 50 --batch-size 16
 ```
 
-The default output is `ai/artifacts/melodia_cnn.keras`. The artifacts directory is ignored by Git; do not commit model binaries unless the team explicitly approves a specific deliverable. Training requires enough distinct original tracks to populate all three partitions. The script uses validation loss for early stopping and learning-rate scheduling. It does not use the test partition to select model weights.\n\nTrain the Random Forest comparison baseline with:\n\n```bash\npython -m ai.src.training.train_random_forest --metadata ai/dataset/metadata_template.csv --estimators 300\n```\n\nThe baseline model is saved as `ai/artifacts/melodia_random_forest.joblib`. Its held-out test metrics are written to `ai/reports/random_forest_metrics.json`; generated reports are ignored by Git. Compare the baseline and CNN using the same track-level split and report macro F1 alongside accuracy.
+The default output is `ai/artifacts/melodia_cnn.keras`. The artifacts directory is ignored by Git; do not commit model binaries unless the team explicitly approves a specific deliverable. Training requires enough distinct original tracks to populate all three partitions. The script uses validation loss for early stopping and learning-rate scheduling. It does not use the test partition to select model weights.\n\nEvaluate the trained CNN on the held-out test tracks with:
+
+```bash
+python -m ai.src.evaluation.evaluate_cnn --metadata ai/dataset/metadata_template.csv
+```
+
+This writes `ai/reports/cnn_metrics.json` and reports accuracy and macro F1. The test partition is not used for training or checkpoint selection.
+
+Train the Random Forest comparison baseline with:\n\n```bash\npython -m ai.src.training.train_random_forest --metadata ai/dataset/metadata_template.csv --estimators 300\n```\n\nThe baseline model is saved as `ai/artifacts/melodia_random_forest.joblib`. Its held-out test metrics are written to `ai/reports/random_forest_metrics.json`; generated reports are ignored by Git. Compare the baseline and CNN using the same track-level split and report macro F1 alongside accuracy.
 
 ## Inference contract
 
