@@ -7,6 +7,7 @@ from ai.src.data.split_dataset import (
     DatasetValidationError,
     split_by_track,
     validate_metadata,
+    validate_provenance,
 )
 
 
@@ -70,3 +71,30 @@ def test_rejects_conflicting_genres_for_the_same_track() -> None:
 
     with pytest.raises(DatasetValidationError, match="one genre label"):
         validate_metadata(metadata)
+
+
+
+def test_rejects_missing_dataset_provenance_columns() -> None:
+    metadata = build_metadata()
+
+    with pytest.raises(DatasetValidationError, match="provenance columns"):
+        validate_provenance(metadata)
+
+
+def test_rejects_empty_dataset_license() -> None:
+    metadata = build_metadata()
+    metadata["dataset_name"] = "Approved Dataset"
+    metadata["source"] = "https://example.org/dataset"
+    metadata["license"] = "   "
+
+    with pytest.raises(DatasetValidationError, match="must not contain empty"):
+        validate_provenance(metadata)
+
+
+def test_accepts_complete_dataset_provenance() -> None:
+    metadata = build_metadata()
+    metadata["dataset_name"] = "Approved Dataset"
+    metadata["source"] = "https://example.org/dataset"
+    metadata["license"] = "CC BY 4.0"
+
+    validate_provenance(metadata)
