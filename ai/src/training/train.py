@@ -105,6 +105,7 @@ def train_model(
     tf.keras.utils.set_random_seed(random_seed)
     metadata = pd.read_csv(metadata_path)
     validate_metadata(metadata)
+    validate_provenance(metadata)
     unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(GENRES))
     if unknown_genres:
         raise ValueError(
