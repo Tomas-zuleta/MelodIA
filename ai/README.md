@@ -176,17 +176,18 @@ Repeat `--allowed-license` for every individually approved license value. The im
 
 Clone the official source repository outside the MelodIA repository. The clone contains the official `data/autotagging_genre.tsv` metadata and the original `audio_licenses.txt` file:
 
-```bash
+```powershell
+New-Item -ItemType Directory -Force data/external | Out-Null
 git clone --depth 1 https://github.com/MTG/mtg-jamendo-dataset.git data/external/mtg-jamendo-source
 ```
 
 Convert the original license text into a CSV and verify that every track in the genre metadata has a license record:
 
-```bash
+```powershell
 python -m ai.src.data.prepare_mtg_licenses --source data/external/mtg-jamendo-source/audio_licenses.txt --metadata data/external/mtg-jamendo-source/data/autotagging_genre.tsv --output data/external/mtg-jamendo-reviewed-input.csv
 ```
 
-The generated CSV preserves the exact license URL and original license description. **It is an extraction, not a legal approval.** Review the license terms and only then pass approved exact URLs with repeated `--allowed-license` arguments to the importer.
+The upstream snapshot inspected for this workflow contains 55,701 license records; all 55,215 tracks in `autotagging_genre.tsv` have a matching license entry. The generated CSV preserves the exact license URL and original license description. **It is an extraction, not a legal approval.** Review the license terms and only then pass approved exact URLs with repeated `--allowed-license` arguments to the importer.
 
 The starter genre map deliberately uses only exact labels that have a close canonical counterpart: hiphop, pop, rock, electronica, jazz, and rnb. In particular, the broad `genre---electronic` tag is not silently treated as `electronica`. MTG-Jamendo does not provide direct exact tags for MelodIA's Colombian genres, reggaeton, trap, or drill, so it cannot fill those classes by itself.
 
@@ -194,7 +195,8 @@ The starter genre map deliberately uses only exact labels that have a close cano
 
 The official downloader validates archive and track SHA-256 checksums, but its documented audio-low mode downloads the complete `raw_30s` collection (approximately 156 GB), not a small per-track selection. Do not start this command unless the non-commercial research restriction is compatible with the project and you have enough disk space:
 
-```bash
+```powershell
+New-Item -ItemType Directory -Force data/external/mtg-audio | Out-Null
 python data/external/mtg-jamendo-source/scripts/download/download.py --dataset raw_30s --type audio-low --from mtg-fast data/external/mtg-audio --unpack --remove
 ```
 
