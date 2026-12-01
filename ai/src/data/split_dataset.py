@@ -33,6 +33,13 @@ def validate_metadata(metadata: pd.DataFrame) -> None:
             "track_id, file_path, and genre must not contain empty values."
         )
 
+    unique_tracks = metadata["track_id"].nunique()
+    if unique_tracks < 4:
+        raise DatasetValidationError(
+            "At least four distinct original tracks are required to create "
+            "non-empty training, validation, and test partitions."
+        )
+
     labels_per_track = metadata.groupby("track_id", dropna=False)["genre"].nunique()
     inconsistent_tracks = labels_per_track[labels_per_track > 1]
     if not inconsistent_tracks.empty:
@@ -120,3 +127,11 @@ def validate_provenance(metadata: pd.DataFrame) -> None:
         raise DatasetValidationError(
             "dataset_name, source, and license must not contain empty values."
         )
+
+    unverified_markers = {"unknown", "unverified", "tbd", "n/a", "na"}
+    for column in PROVENANCE_COLUMNS:
+        normalized = provenance[column].astype(str).str.strip().str.casefold()
+        if normalized.isin(unverified_markers).any():
+            raise DatasetValidationError(
+                f"{column} must contain a verified value, not a placeholder."
+            )
