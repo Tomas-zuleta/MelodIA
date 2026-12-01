@@ -83,3 +83,14 @@ python -m ai.src.data.import_acmus --annotations "path/to/rhythm_set.csv" --audi
 ```
 
 The instrumental-format and scale subsets use `--set-prefix if` and `--set-prefix sc`, respectively. The importer indexes only local audio files, retains the original-song identity across segments, and records the dataset's CC BY-NC-SA 4.0 license. Do not use this dataset if the project's intended use is commercial or cannot comply with share-alike obligations.
+
+### 4. MTG-Jamendo (non-commercial research candidate)
+
+- Official dataset: https://github.com/MTG/mtg-jamendo-dataset/
+- Dataset paper: Bogdanov et al. (2019), *The MTG-Jamendo Dataset for Automatic Music Tagging*: http://hdl.handle.net/10230/42015
+- The dataset contains more than 55,000 tracks with 195 tags across genre, instrument, and mood/theme categories. The genre-only metadata subset contains 55,215 tracks and 95 genre tags; the predefined splits expose 87 genre tags after split consistency filtering.
+- The metadata is CC BY-NC-SA 4.0. Audio recordings have individual Creative Commons licenses documented in the official `audio_licenses.txt`; the metadata license does not grant rights to the audio.
+- The maintainers explicitly restrict the dataset to non-commercial research and academic use. Any commercial use requires prior written authorization from Jamendo S.A. This is a blocking condition for commercial deployment, not a routine attribution requirement.
+- Audio size is substantial: approximately 156 GB for `raw_30s/audio-low` and 508 GB for full-quality audio. Check available storage before downloading.
+- Genre tags are uploader-provided. Only exact, reviewed genre-tag mappings may be used. A generic `latin` tag must not be relabeled as salsa, bachata, or reggaeton.
+- The MelodIA importer requires a separate reviewed per-track license CSV, an explicit allow-list of exact audio-license values, an exact genre-tag mapping, and an explicit non-commercial research acknowledgement. It indexes local audio only and does not download or redistribute recordings.
