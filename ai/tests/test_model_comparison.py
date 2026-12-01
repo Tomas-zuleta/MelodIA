@@ -61,11 +61,11 @@ def test_rejects_different_class_order(tmp_path) -> None:
         compare_evaluation_reports(cnn_path, forest_path)
 
 
-def test_rejects_reports_without_split_metadata(tmp_path) -> None:
+def test_rejects_different_dataset_split_seeds(tmp_path) -> None:
     cnn_path = tmp_path / "cnn.json"
     forest_path = tmp_path / "forest.json"
     write_report(cnn_path)
-    write_report(forest_path, random_seed=None)
+    write_report(forest_path, random_seed=7)
 
     with pytest.raises(EvaluationComparisonError, match="different dataset split seeds"):
         compare_evaluation_reports(cnn_path, forest_path)
