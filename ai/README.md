@@ -40,10 +40,18 @@ python -m pytest ai/tests -q
 
 - `labels.json` is the canonical ordered list of genre identifiers. Do not reorder it after training a model unless the model and all associated artifacts are rebuilt.
 - `src/config.py` centralizes the approved audio dimensions, split ratios, paths, and class list.
+- `dataset/metadata_template.csv` defines the minimum dataset manifest, including original track identity and provenance/license fields.
+- `src/data/split_dataset.py` validates metadata and creates deterministic, approximately 70/15/15 partitions grouped by original `track_id`; all segments from one recording stay in the same partition.
 - `src/preprocessing.py` validates mono waveforms, enforces the ten-second minimum before padding, resamples to 22,050 Hz, crops to thirty seconds, zero-pads shorter valid recordings, and creates the expected log-Mel tensor.
 - `tests/` contains unit tests for waveform validation and fixed-length preparation.
 
 The log-Mel implementation currently converts Mel power to decibels with a fixed reference of 1.0 and does not apply additional per-example scaling. The final normalization and silence-detection policies remain pending team approval and must be kept consistent with the backend.
+
+## Dataset manifest
+
+Create one row per audio segment in `dataset/metadata_template.csv`. Reuse the same `track_id` for every segment extracted from one original recording. The `genre` value must be one of the identifiers in `labels.json`. Record the dataset name, source, and license so that provenance can be reviewed before training. Do not add unlicensed or unverified recordings.
+
+Use `split_by_track(metadata)` from `src/data/split_dataset.py` to create train, validation, and test dataframes. The split is approximate by track count, deterministic for a fixed seed, and prevents the same `track_id` from crossing partitions. Review per-genre coverage and counts before training; do not assume every genre is adequately represented.
 
 ## Audio input contract
 
