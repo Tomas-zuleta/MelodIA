@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import ARTIFACTS_DIR, GENRES, RANDOM_SEED
-from ..data.split_dataset import split_by_track, validate_metadata, validate_provenance
+from ..data.split_dataset import split_by_track, validate_metadata, validate_provenance, validate_genre_coverage
 from ..models.cnn import build_cnn_model
 from ..preprocessing import preprocess_waveform
 
@@ -66,6 +66,7 @@ def load_dataset_partitions(
     metadata = pd.read_csv(metadata_path)
     validate_metadata(metadata)
     validate_provenance(metadata)
+    validate_genre_coverage(metadata, GENRES)
 
     unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(GENRES))
     if unknown_genres:
