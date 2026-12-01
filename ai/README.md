@@ -171,3 +171,31 @@ python -m ai.src.data.import_mtg_jamendo --metadata path/to/autotagging_genre.ts
 ```
 
 Repeat `--allowed-license` for every individually approved license value. The importer does not download audio, infer genres, or infer permissions. It rejects tracks with missing/unapproved licenses, ambiguous mapped genres, missing audio, and unsafe paths.
+
+#### Prepare the official MTG metadata and license records
+
+Clone the official source repository outside the MelodIA repository. The clone contains the official `data/autotagging_genre.tsv` metadata and the original `audio_licenses.txt` file:
+
+```bash
+git clone --depth 1 https://github.com/MTG/mtg-jamendo-dataset.git data/external/mtg-jamendo-source
+```
+
+Convert the original license text into a CSV and verify that every track in the genre metadata has a license record:
+
+```bash
+python -m ai.src.data.prepare_mtg_licenses --source data/external/mtg-jamendo-source/audio_licenses.txt --metadata data/external/mtg-jamendo-source/data/autotagging_genre.tsv --output data/external/mtg-jamendo-reviewed-input.csv
+```
+
+The generated CSV preserves the exact license URL and original license description. **It is an extraction, not a legal approval.** Review the license terms and only then pass approved exact URLs with repeated `--allowed-license` arguments to the importer.
+
+The starter genre map deliberately uses only exact labels that have a close canonical counterpart: hiphop, pop, rock, electronica, jazz, and rnb. In particular, the broad `genre---electronic` tag is not silently treated as `electronica`. MTG-Jamendo does not provide direct exact tags for MelodIA's Colombian genres, reggaeton, trap, or drill, so it cannot fill those classes by itself.
+
+#### Downloading the audio
+
+The official downloader validates archive and track SHA-256 checksums, but its documented audio-low mode downloads the complete `raw_30s` collection (approximately 156 GB), not a small per-track selection. Do not start this command unless the non-commercial research restriction is compatible with the project and you have enough disk space:
+
+```bash
+python data/external/mtg-jamendo-source/scripts/download/download.py --dataset raw_30s --type audio-low --from mtg-fast data/external/mtg-audio --unpack --remove
+```
+
+This is optional and intentionally separate from metadata/license preparation. Keep all downloaded source files outside Git.
