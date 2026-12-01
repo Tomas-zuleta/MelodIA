@@ -10,7 +10,7 @@ This module owns the music dataset workflow, audio feature preparation, model tr
 - Use the same audio preprocessing configuration for training and inference.
 - Train a CNN with TensorFlow/Keras as the production classifier.
 - Train Random Forest with numeric audio features as a comparison baseline only.
-- Evaluate both models on the same held-out test recordings.
+- Evaluate models on the same held-out test recordings.
 - Report accuracy, precision, recall, F1-score, macro F1, and confusion matrices.
 - Deliver the trained CNN in `.keras` format together with ordered labels and preprocessing configuration.
 
@@ -44,7 +44,10 @@ python -m pytest ai/tests -q
 - `src/data/split_dataset.py` validates metadata and creates deterministic, approximately 70/15/15 partitions grouped by original `track_id`; all segments from one recording stay in the same partition.
 - `src/preprocessing.py` validates mono waveforms, enforces the ten-second minimum before padding, resamples to 22,050 Hz, crops to thirty seconds, zero-pads shorter valid recordings, and creates the expected log-Mel tensor.
 - `src/models/cnn.py` builds the initial CNN baseline with three convolutional blocks and a twenty-class softmax output. Its hyperparameters are starting values and must be tuned using validation data only.
-- `tests/` contains unit tests for waveform validation and fixed-length preparation.
+- `src/training/train.py` loads the manifest, performs the grouped split before reading audio, extracts log-Mel tensors, trains the CNN with early stopping and learning-rate reduction, and saves the Keras model.
+- `src/prediction.py` exposes the backend-facing `predict_log_mel` interface, validates input/output dimensions, preserves canonical label order, and reports a missing model instead of fabricating predictions.
+- `src/evaluation/metrics.py` calculates accuracy, macro precision/recall/F1, per-class metrics, and a labeled confusion matrix; it can export the results as JSON.
+- `tests/` contains unit tests for waveform preparation, grouped dataset splitting, CNN architecture, inference, and evaluation metrics.
 
 The log-Mel implementation currently converts Mel power to decibels with a fixed reference of 1.0 and does not apply additional per-example scaling. The final normalization and silence-detection policies remain pending team approval and must be kept consistent with the backend.
 
@@ -53,6 +56,28 @@ The log-Mel implementation currently converts Mel power to decibels with a fixed
 Create one row per audio segment in `dataset/metadata_template.csv`. Reuse the same `track_id` for every segment extracted from one original recording. The `genre` value must be one of the identifiers in `labels.json`. Record the dataset name, source, and license so that provenance can be reviewed before training. Do not add unlicensed or unverified recordings.
 
 Use `split_by_track(metadata)` from `src/data/split_dataset.py` to create train, validation, and test dataframes. The split is approximate by track count, deterministic for a fixed seed, and prevents the same `track_id` from crossing partitions. Review per-genre coverage and counts before training; do not assume every genre is adequately represented.
+
+## Training
+
+After adding licensed audio files and completing the metadata manifest, run this command from the repository root:
+
+```bash
+python -m ai.src.training.train --metadata ai/dataset/metadata_template.csv --epochs 50 --batch-size 16
+```
+
+The default output is `ai/artifacts/melodia_cnn.keras`. The artifacts directory is ignored by Git; do not commit model binaries unless the team explicitly approves a specific deliverable. Training requires enough distinct original tracks to populate all three partitions. The script uses validation loss for early stopping and learning-rate scheduling. It does not use the test partition to select model weights.
+
+## Inference contract
+
+The backend should pass the preprocessed tensor to:
+
+```python
+from ai.src.prediction import predict_log_mel
+
+result = predict_log_mel(log_mel)
+```
+
+The returned dictionary contains `genre`, `confidence`, and `probabilities`. The probability list follows the exact order in `labels.json`. The default model path is `ai/artifacts/melodia_cnn.keras`. A missing or incompatible model raises `ModelNotAvailableError`; no placeholder prediction is returned.
 
 ## Audio input contract
 
