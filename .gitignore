@@ -36,3 +36,6 @@ ai/reports/*
 Thumbs.db
 .vscode/
 .idea/
+
+# External research datasets and generated license indexes (never commit source audio)
+data/external/
