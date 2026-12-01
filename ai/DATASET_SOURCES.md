@@ -104,3 +104,5 @@ The instrumental-format and scale subsets use `--set-prefix if` and `--set-prefi
 - The official downloader downloads and checksum-validates tar archives. Its `raw_30s/audio-low` option is a complete collection of approximately 156 GB; the documented downloader does not provide a per-track selective mode.
 - Exact genre tags with close MelodIA counterparts include `genre---hiphop`, `genre---pop`, `genre---rock`, `genre---electronica`, `genre---jazz`, and `genre---rnb`. The broad `genre---electronic` tag is not equivalent to `electronica` and is intentionally excluded from the example mapping.
 - MTG-Jamendo does not directly provide exact genre tags for the MelodIA Colombian classes, reggaeton, trap, or drill. It is therefore a supplementary international source, not a solution for all twenty classes.
+
+- Upstream source validation performed for this importer: the official `audio_licenses.txt` contains 55,701 unique MP3 license records in the documented three-line format; all 55,215 rows in the official `autotagging_genre.tsv` subset have a matching license record. No malformed records were found in that snapshot.
