@@ -102,10 +102,22 @@ def train_model(
     import tensorflow as tf
 
     tf.keras.utils.set_random_seed(random_seed)
-    (x_train, y_train), (x_validation, y_validation), _ = load_dataset_partitions(
-        metadata_path,
+    metadata = pd.read_csv(metadata_path)
+    validate_metadata(metadata)
+    unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(GENRES))
+    if unknown_genres:
+        raise ValueError(
+            "Metadata contains genres that are not present in ai/labels.json: "
+            + ", ".join(unknown_genres)
+        )
+
+    train_df, validation_df, _test_df = split_by_track(
+        metadata,
         random_seed=random_seed,
     )
+    genre_to_index = {genre: index for index, genre in enumerate(GENRES)}
+    (x_train, y_train) = _load_partition(train_df, genre_to_index)
+    (x_validation, y_validation) = _load_partition(validation_df, genre_to_index)
 
     model = build_cnn_model()
     callbacks: list[Any] = [
