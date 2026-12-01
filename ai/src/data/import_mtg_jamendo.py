@@ -78,7 +78,7 @@ def load_track_licenses(licenses_path: str | Path) -> dict[str, str]:
 
 def _safe_audio_path(audio_root: Path, relative_path: str) -> Path:
     candidate = PurePosixPath(relative_path)
-    if candidate.is_absolute() or ".." in candidate.parts:
+    if candidate.is_absolute() or ".." in candidate.parts or "\\" in relative_path or ":" in relative_path:
         raise ValueError(f"Unsafe MTG audio path: {relative_path!r}")
     resolved_root = audio_root.resolve()
     resolved_file = (resolved_root / Path(*candidate.parts)).resolve()
