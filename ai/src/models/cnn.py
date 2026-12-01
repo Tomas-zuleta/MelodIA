@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from . import __doc__ as _models_package_doc
 from ..config import EXPECTED_LOG_MEL_SHAPE, NUM_CLASSES
 
 
