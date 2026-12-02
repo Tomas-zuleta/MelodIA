@@ -18,6 +18,7 @@ from ..config import ARTIFACTS_DIR, DATASET_DIR, EXPECTED_LOG_MEL_SHAPE, GENRES,
 from ..data.split_dataset import read_audio_manifest, split_by_track, validate_genre_coverage
 from ..evaluation.evaluate_cnn import evaluate_cnn_model
 from .train import _load_partition, _save_labels_and_config
+from sklearn.utils.class_weight import compute_class_weight
 
 
 def build_demo_model(num_classes: int):
@@ -46,7 +47,8 @@ def main():
     parser.add_argument("--metadata", type=Path, default=DATASET_DIR / "metadata_verified.csv")
     parser.add_argument("--output-dir", type=Path, default=ARTIFACTS_DIR / "demo")
     parser.add_argument("--epochs", type=int, default=12)
-    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--balanced", action="store_true", help="Weight underrepresented training classes.")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1:
         parser.error("epochs and batch-size must be positive")
@@ -73,14 +75,21 @@ def main():
     mapping = {genre: index for index, genre in enumerate(classes)}
     x_train, y_train = _load_partition(train, mapping)
     x_val, y_val = _load_partition(validation, mapping)
+    weights = None
+    if args.balanced:
+        indices = np.arange(len(classes))
+        weights = dict(zip(indices.tolist(), compute_class_weight('balanced', classes=indices, y=y_train).tolist()))
+    print('Training recordings per genre:', train.groupby('genre')['track_id'].nunique().to_dict(), flush=True)
+    print('Class weights:', weights, flush=True)
     model = build_demo_model(len(classes))
     checkpoint = tf.keras.callbacks.ModelCheckpoint(
         str(model_path), monitor="val_loss", save_best_only=True)
     history = model.fit(
         x_train, y_train, validation_data=(x_val, y_val),
-        epochs=args.epochs, batch_size=args.batch_size, verbose=2,
+        epochs=args.epochs, batch_size=args.batch_size, verbose=2, class_weight=weights,
         callbacks=[checkpoint, tf.keras.callbacks.EarlyStopping(
-            monitor="val_loss", patience=3, restore_best_weights=True)])
+            monitor="val_loss", patience=5, restore_best_weights=True),
+            tf.keras.callbacks.ReduceLROnPlateau(monitor='val_loss', patience=2, factor=0.5, min_lr=1e-6)])
     _save_labels_and_config(model_path, classes)
     pd.concat([frame.assign(partition=name) for name, frame in
                (("train", train), ("validation", validation), ("test", test))]).to_csv(
