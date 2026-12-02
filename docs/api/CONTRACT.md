@@ -132,4 +132,4 @@ El mismo preprocesamiento y orden de etiquetas debe usarse en entrenamiento e in
 
 ## 9. Criterio de integración
 
-La integración se considera lista cuando el backend tiene la CNN disponible, las pruebas de contrato pasan y una URL de audio autorizada completa el flujo de extremo a extremo. El esqueleto inicial responde `503 MODEL_NOT_READY` hasta que se conecte el modelo real.
+La integración se considera lista cuando el backend tiene la CNN disponible, las pruebas de contrato pasan y una URL de audio autorizada completa el flujo de extremo a extremo. La API responde `503 MODEL_NOT_READY` mientras el artefacto CNN falte o no supere la verificación.

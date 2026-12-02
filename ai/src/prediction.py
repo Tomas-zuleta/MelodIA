@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 
-from ..config import ARTIFACTS_DIR, EXPECTED_LOG_MEL_SHAPE, GENRES
+from .config import ARTIFACTS_DIR, EXPECTED_LOG_MEL_SHAPE, GENRES
 
 
 class ModelNotAvailableError(RuntimeError):
@@ -22,16 +22,23 @@ class InferenceInputError(ValueError):
 DEFAULT_MODEL_PATH = ARTIFACTS_DIR / "melodia_cnn.keras"
 
 
-@lru_cache(maxsize=2)
 def _load_model(model_path: str) -> Any:
-    """Load and cache a Keras model by its resolved artifact path."""
+    """Load a Keras model and invalidate the cache when its artifact changes."""
     path = Path(model_path)
-    if not path.is_file():
+    try:
+        artifact = path.stat()
+    except OSError as exc:
         raise ModelNotAvailableError(
             f"Trained CNN artifact was not found at: {path}. "
             "Train the model before requesting predictions."
-        )
+        ) from exc
+    version = (artifact.st_size, artifact.st_mtime_ns, artifact.st_ctime_ns)
+    return _load_artifact(model_path, version)
 
+
+@lru_cache(maxsize=2)
+def _load_artifact(model_path: str, version: tuple[int, int, int]) -> Any:
+    path = Path(model_path)
     try:
         import tensorflow as tf
 
@@ -72,7 +79,10 @@ def predict_log_mel(
     resolved_path = str(Path(model_path).expanduser().resolve())
     model = _load_model(resolved_path)
 
-    prediction = np.asarray(model.predict(features[np.newaxis, ...], verbose=0))
+    try:
+        prediction = np.asarray(model.predict(features[np.newaxis, ...], verbose=0))
+    except Exception as exc:
+        raise ModelNotAvailableError("The CNN failed to execute inference.") from exc
     if prediction.shape != (1, len(GENRES)):
         raise ModelNotAvailableError(
             "The loaded CNN output does not match the canonical genre label count."
