@@ -1,30 +1,32 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
 
-from app.schemas.prediction import HealthResponse, PredictRequest, PredictResponse
+from app.schemas.prediction import ErrorResponse, HealthResponse, PredictRequest, PredictResponse
+from app.services.audio import process_audio
+from app.services.download import temporary_audio, validate_url
+from app.services.model import classify, model_available, require_model
 
 router = APIRouter()
 
 
 @router.get("/health", response_model=HealthResponse, tags=["health"])
 def health() -> HealthResponse:
-    # Se conectará a la comprobación real del artefacto CNN cuando IA lo entregue.
-    return HealthResponse(status="ok", model_available=False)
+    return HealthResponse(model_available=model_available())
 
 
 @router.post(
     "/predict",
     response_model=PredictResponse,
     tags=["prediction"],
-    responses={503: {"description": "La CNN todavía no está disponible"}},
+    responses={code: {"model": ErrorResponse} for code in (400, 413, 422, 502, 503, 500)},
 )
 def predict(payload: PredictRequest) -> PredictResponse:
-    # Punto de integración: validar/descargar URL, procesar audio y llamar
-    # a la interfaz de inferencia documentada en ai/INFERENCE_CONTRACT.md.
-    # No devolver predicciones ficticias mientras el modelo no esté integrado.
-    raise HTTPException(
-        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-        detail={
-            "code": "MODEL_NOT_READY",
-            "message": "El modelo de clasificación todavía no está disponible.",
-        },
+    url = validate_url(payload.url)
+    require_model()
+    with temporary_audio(url) as path:
+        log_mel, tempo = process_audio(path)
+    result = classify(log_mel)
+    return PredictResponse(
+        **result,
+        tempo_bpm=tempo,
+        warning="Clasificación de baja confianza" if result["confidence"] < 0.50 else None,
     )

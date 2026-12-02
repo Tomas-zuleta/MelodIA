@@ -1,12 +1,20 @@
 import os
+import sys
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+# Permite cargar ai/ también cuando Uvicorn se ejecuta desde backend/.
+repository_root = str(Path(__file__).resolve().parents[2])
+if repository_root not in sys.path:
+    sys.path.insert(0, repository_root)
+
 from app.api.routes import router
+from app.errors import APIError
 
 app = FastAPI(
     title="MelodIA API",
@@ -32,13 +40,21 @@ app.add_middleware(
 async def validation_exception_handler(
     request: Request, exc: RequestValidationError
 ) -> JSONResponse:
+    errors = exc.errors()
+    if request.url.path == "/predict" and all(
+        tuple(error["loc"]) == ("body", "url") and error["type"] != "url_type"
+        for error in errors
+    ):
+        return await http_exception_handler(request, APIError("INVALID_AUDIO_URL"))
     return JSONResponse(
         status_code=422,
         content={
             "error": {
                 "code": "INVALID_REQUEST",
                 "message": "La solicitud no tiene el formato esperado.",
-                "details": exc.errors(),
+                "details": [
+                    {"field": list(error["loc"]), "type": error["type"]} for error in errors
+                ],
             }
         },
     )
@@ -66,7 +82,6 @@ async def http_exception_handler(
 async def unhandled_exception_handler(
     request: Request, exc: Exception
 ) -> JSONResponse:
-    # No exponer trazas ni detalles internos al cliente.
     return JSONResponse(
         status_code=500,
         content={
@@ -77,6 +92,11 @@ async def unhandled_exception_handler(
             }
         },
     )
+
+
+@app.get("/", include_in_schema=False)
+async def index(request: Request) -> RedirectResponse:
+    return RedirectResponse(request.url_for("swagger_ui_html"))
 
 
 app.include_router(router)
