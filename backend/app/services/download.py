@@ -1,6 +1,12 @@
 """Descarga HTTPS con resolución y conexión al mismo destino validado."""
 
 import http.client
+import logging
+import shutil
+import os
+import re
+import subprocess
+import sys
 import ipaddress
 import socket
 import ssl
@@ -10,11 +16,14 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from threading import BoundedSemaphore, Timer
 from time import monotonic
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 from pydantic import HttpUrl, TypeAdapter, ValidationError
 
 from app.errors import APIError
+
+LOGGER = logging.getLogger(__name__)
+YOUTUBE_SLOTS = BoundedSemaphore(1)
 
 MAX_BYTES = 50_000_000
 DOWNLOAD_SECONDS = 30
@@ -177,9 +186,74 @@ def download(url, path):
     raise APIError("AUDIO_SOURCE_ERROR")
 
 
+def youtube_id(url):
+    parts = urlsplit(str(url))
+    host = parts.hostname
+    if host not in {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "music.youtube.com"}:
+        return None
+    if host == "youtu.be":
+        video = parts.path.strip("/")
+    elif parts.path == "/watch":
+        video = parse_qs(parts.query).get("v", [""])[0]
+    elif parts.path.startswith(("/shorts/", "/live/")):
+        video = parts.path.split("/")[2]
+    else:
+        video = ""
+    if parts.port not in (None, 443) or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video):
+        raise APIError("INVALID_AUDIO_URL")
+    return video
+
+
+def download_youtube(video, directory):
+    # Local academic use only, for recordings authorized for download.
+    # Do not enable on a public server without network/process isolation.
+    if os.environ.get("MELODIA_ENABLE_YOUTUBE") != "1":
+        raise APIError("YOUTUBE_DISABLED")
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        raise APIError("YOUTUBE_TOOLS_MISSING")
+    output = Path(directory) / "youtube"
+    command = [
+        sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-playlist",
+        "--no-cache-dir", "--no-progress", "--socket-timeout", "10",
+        "--retries", "0", "--fragment-retries", "0", "--max-filesize", "50M",
+        "--match-filter", "duration <= 600 & !is_live",
+        "-f", "bestaudio[ext=m4a]/bestaudio",
+        "--download-sections", "*0-30",
+        "-x", "--audio-format", "mp3", "--audio-quality", "5",
+        "-o", str(output) + ".%(ext)s", "--",
+        "https://www.youtube.com/watch?v=" + video,
+    ]
+    if not YOUTUBE_SLOTS.acquire(blocking=False):
+        raise APIError("YOUTUBE_BUSY")
+    try:
+        LOGGER.info("YouTube: obteniendo fragmento de 30 segundos")
+        subprocess.run(command, check=True, timeout=90, capture_output=True)
+        LOGGER.info("YouTube: descarga y conversión terminadas")
+    except subprocess.TimeoutExpired as exc:
+        LOGGER.warning("YouTube: tiempo de descarga agotado")
+        raise APIError("YOUTUBE_TIMEOUT") from exc
+    except subprocess.CalledProcessError as exc:
+        LOGGER.warning("YouTube: yt-dlp terminó con código %s: %s", exc.returncode, (exc.stderr or b"").decode("utf-8", errors="replace")[-1500:])
+        raise APIError("YOUTUBE_SOURCE_ERROR") from exc
+    except OSError as exc:
+        raise APIError("YOUTUBE_SOURCE_ERROR") from exc
+    finally:
+        YOUTUBE_SLOTS.release()
+    path = output.with_suffix(".mp3")
+    if not path.is_file():
+        raise APIError("YOUTUBE_SOURCE_ERROR")
+    if path.stat().st_size > MAX_BYTES:
+        raise APIError("AUDIO_TOO_LARGE")
+    return path
+
+
 @contextmanager
 def temporary_audio(url):
     with TemporaryDirectory(prefix="melodia-") as directory:
         path = Path(directory) / "audio"
-        download(url, path)
+        video = youtube_id(url)
+        if video is not None:
+            path = download_youtube(video, directory)
+        else:
+            download(url, path)
         yield path

@@ -14,16 +14,21 @@ export class ApiError extends Error {
 
 async function request(path, options = {}) {
   let response;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), path === "/predict" ? 150000 : 15000);
 
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...options,
+      signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
         ...options.headers,
       },
     });
-  } catch {
+  } catch (error) {
+    clearTimeout(timeout);
+    if (error.name === "AbortError") throw new ApiError("El análisis superó el tiempo de espera.", "TIMEOUT");
     throw new ApiError(
       "No fue posible comunicarse con el backend. Verifica que FastAPI esté ejecutándose.",
       "BACKEND_UNAVAILABLE",
@@ -32,6 +37,7 @@ async function request(path, options = {}) {
   }
 
   const body = await response.json().catch(() => null);
+  clearTimeout(timeout);
 
   if (!response.ok) {
     const error = body?.error;
