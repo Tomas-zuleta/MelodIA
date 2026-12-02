@@ -87,4 +87,14 @@ def save_evaluation_report(
     with destination.open("w", encoding="utf-8") as report_file:
         json.dump(metrics, report_file, indent=2, ensure_ascii=False)
         report_file.write("\n")
+    if "confusion_matrix" in metrics:
+        from matplotlib.figure import Figure
+        from sklearn.metrics import ConfusionMatrixDisplay
+
+        figure = Figure(figsize=(12, 10), layout="constrained")
+        display = ConfusionMatrixDisplay(
+            np.asarray(metrics["confusion_matrix"]), display_labels=metrics["class_names"]
+        )
+        display.plot(ax=figure.subplots(), xticks_rotation=90, values_format="d", cmap="Blues")
+        figure.savefig(destination.with_suffix(".confusion.png"))
     return destination

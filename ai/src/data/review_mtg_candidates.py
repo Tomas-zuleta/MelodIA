@@ -84,7 +84,7 @@ def build_candidate_report(metadata_rows, track_licenses):
             "album_id": track.get("album_id", ""),
         })
 
-    candidates.sort(key=lambda row: (row["genre"], row["license"], int(row["track_id"])))
+    candidates.sort(key=lambda row: int(row["track_id"]))
     report = {
         "metadata_tracks": len(metadata_rows),
         "tracks_with_exactly_one_mapped_genre_and_license": sum(sum(v.values()) for v in by_genre.values()),

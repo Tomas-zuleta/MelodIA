@@ -18,7 +18,10 @@ def test_shortlist_is_deterministic_and_limits_tracks_per_artist():
     second, _ = build_audit(list(reversed(rows)), max_per_genre=10, max_per_artist=2)
 
     assert [r["track_id"] for r in first] == [r["track_id"] for r in second]
-    assert len(first) == 4
+    assert len(first) == 3
+    assert len({r["track_id"] for r in first}) == 3
+    assert sum(r["artist_id"] == "artist-a" for r in first) == 2
+    assert sum(r["artist_id"] == "artist-b" for r in first) == 1
     assert max(sum(r["artist_id"] == artist for r in first) for artist in {"artist-a", "artist-b"}) <= 2
     assert report["genres"]["rock"]["distinct_artists"] == 2
     assert report["status"] == "PRELIMINARY_RESEARCH_SHORTLIST_PENDING_HUMAN_LICENSE_REVIEW"

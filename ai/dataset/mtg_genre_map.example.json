@@ -4,5 +4,11 @@
   "genre---rock": "rock",
   "genre---electronica": "electronica",
   "genre---jazz": "jazz",
-  "genre---rnb": "rnb"
+  "genre---rnb": "rnb",
+  "genre---electronic": "electronica",
+  "genre---trap": "trap",
+  "genre---reggaeton": "reggaeton",
+  "genre---salsa": "salsa",
+  "genre---classical": "musica_clasica",
+  "genre---classicalmusic": "musica_clasica"
 }

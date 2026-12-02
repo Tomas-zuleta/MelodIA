@@ -127,9 +127,10 @@ def build_mtg_manifest(metadata_rows: list[dict[str, object]], audio_dir: str | 
             skipped["missing_audio"] += 1
             continue
         rows.append({"track_id": f"mtg:{track_id}", "file_path": str(audio_path),
+            "artist_id": f"mtg:{item['artist_id']}" if item.get("artist_id") else None,
             "genre": next(iter(matching_labels)), "dataset_name": "MTG-Jamendo",
             "source": MTG_SOURCE, "license": license_value})
-    return pd.DataFrame(rows, columns=MANIFEST_COLUMNS), skipped
+    return pd.DataFrame(rows, columns=[*MANIFEST_COLUMNS, "artist_id"]), skipped
 
 def import_mtg_metadata(metadata_path: str | Path, audio_dir: str | Path,
                         licenses_path: str | Path, manifest_path: str | Path,
@@ -153,7 +154,7 @@ def import_mtg_metadata(metadata_path: str | Path, audio_dir: str | Path,
             duplicate_ids = set(existing["track_id"].astype(str)) & set(imported["track_id"].astype(str))
             if duplicate_ids:
                 raise ValueError("MTG tracks already exist in the manifest: " + ", ".join(sorted(duplicate_ids)[:5]))
-            imported = pd.concat([existing[MANIFEST_COLUMNS], imported], ignore_index=True)
+            imported = pd.concat([existing, imported], ignore_index=True)
     destination.parent.mkdir(parents=True, exist_ok=True)
     imported.to_csv(destination, index=False)
     return {"manifest_path": str(destination), "imported_tracks": int(new_rows_count),
