@@ -46,6 +46,8 @@ def _find_audio_file(audio_dir: Path, set_prefix: str, file_name: str) -> Path |
     """Find one exact ACMUS file using its documented set prefix convention."""
     supplied = Path(file_name)
     stem = supplied.stem if supplied.suffix else supplied.name
+    if stem.startswith(f"{set_prefix}_"):
+        stem = stem[len(set_prefix) + 1:]
     extensions = (supplied.suffix.lower(),) if supplied.suffix else AUDIO_EXTENSIONS
     candidates = [
         audio_dir / f"{set_prefix}_{stem}{extension}"
@@ -167,7 +169,9 @@ def import_acmus_annotations(
     annotation_file = Path(annotations_path).expanduser().resolve()
     if not annotation_file.is_file():
         raise FileNotFoundError(f"ACMUS annotation file was not found: {annotation_file}")
-    annotations = pd.read_csv(annotation_file, encoding="utf-8-sig")
+    with annotation_file.open(encoding="utf-8-sig") as handle:
+        delimiter = ";" if ";" in handle.readline() else ","
+    annotations = pd.read_csv(annotation_file, sep=delimiter, encoding="utf-8-sig")
 
     mapping = DEFAULT_GENRE_MAP
     if genre_map_path:
@@ -203,7 +207,7 @@ def import_acmus_annotations(
                     + ", ".join(sorted(duplicate_paths)[:5])
                 )
             imported = pd.concat(
-                [existing[MANIFEST_COLUMNS], imported],
+                [existing, imported],
                 ignore_index=True,
             )
 

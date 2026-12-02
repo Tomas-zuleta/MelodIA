@@ -1,11 +1,7 @@
-# Audio loading and log-Mel feature extraction
-librosa>=0.10,<1.0
-numpy>=1.26,<2.0
+-r ../requirements-audio.txt
 
 # Dataset management and baseline machine learning
 joblib>=1.3,<2.0
 pandas>=2.1,<4.0
 scikit-learn>=1.4,<2.0
-
-# Main deep-learning framework
-tensorflow>=2.16,<3.0
+matplotlib>=3.8,<4

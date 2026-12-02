@@ -147,3 +147,29 @@ def test_genre_coverage_requires_seven_original_tracks_per_class() -> None:
 
     with pytest.raises(DatasetValidationError, match="At least seven distinct"):
         validate_genre_coverage(metadata, ["rock"])
+
+
+def test_known_artist_stays_together_across_genres():
+    metadata = build_metadata()
+    metadata["artist_id"] = metadata["track_id"].str.rsplit("_", n=1).str[-1]
+    partitions = split_by_track(metadata)
+    artist_sets = [set(part["artist_id"]) for part in partitions]
+    assert sum(map(len, artist_sets)) == len(set.union(*artist_sets))
+    assert all(set(part["genre"]) == set(metadata["genre"]) for part in partitions)
+
+
+def test_exact_copies_are_deduplicated_and_conflicting_ids_rejected(tmp_path):
+    from ai.src.data.split_dataset import read_audio_manifest
+
+    rows = []
+    for index in range(4):
+        path = tmp_path / f"{index}.wav"
+        path.write_bytes(bytes([index]))
+        rows.append(dict(track_id=str(index), genre="rock", file_path=str(path),
+                         dataset_name="fixture", source="test fixture", license="test fixture"))
+    manifest = tmp_path / "manifest.csv"
+    pd.DataFrame(rows + [rows[0]]).to_csv(manifest, index=False)
+    assert len(read_audio_manifest(manifest)) == 4
+    pd.DataFrame(rows + [dict(rows[0], track_id="other")]).to_csv(manifest, index=False)
+    with pytest.raises(DatasetValidationError, match="conflicting recording IDs"):
+        read_audio_manifest(manifest)

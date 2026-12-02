@@ -2,14 +2,47 @@
 
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
+
 import pandas as pd
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
 REQUIRED_COLUMNS = {"track_id", "file_path", "genre"}
 
 
 class DatasetValidationError(ValueError):
     """Raised when dataset metadata cannot be safely split."""
+
+
+def read_audio_manifest(path: str | Path) -> pd.DataFrame:
+    """Drop exact copies within a recording and reject conflicting identities."""
+    metadata = pd.read_csv(path)
+    validate_metadata(metadata)
+    validate_provenance(metadata)
+    root = Path(__file__).resolve().parents[3]
+    identities = {}
+    checksums = []
+    keep = []
+    for index, row in metadata.iterrows():
+        audio = root / Path(row["file_path"]).expanduser()
+        if not audio.is_file():
+            raise FileNotFoundError(f"Missing audio file: {audio}")
+        with audio.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").digest()
+        declared = row.get("sha256")
+        if pd.notna(declared) and str(declared).lower() != digest.hex():
+            raise DatasetValidationError(f"Audio checksum mismatch: {audio}")
+        artist = row.get("artist_id")
+        identity = (row["track_id"], row["genre"], str(artist) if pd.notna(artist) else "")
+        if digest in identities:
+            if identities[digest] != identity:
+                raise DatasetValidationError(f"Identical audio has conflicting recording IDs: {audio}")
+            continue
+        identities[digest] = identity
+        keep.append(index)
+        checksums.append(digest.hex())
+    return metadata.loc[keep].assign(sha256=checksums).reset_index(drop=True)
 
 
 def validate_metadata(metadata: pd.DataFrame) -> None:
@@ -33,13 +66,6 @@ def validate_metadata(metadata: pd.DataFrame) -> None:
             "track_id, file_path, and genre must not contain empty values."
         )
 
-    unique_tracks = metadata["track_id"].nunique()
-    if unique_tracks < 4:
-        raise DatasetValidationError(
-            "At least four distinct original tracks are required to create "
-            "non-empty training, validation, and test partitions."
-        )
-
     labels_per_track = metadata.groupby("track_id", dropna=False)["genre"].nunique()
     inconsistent_tracks = labels_per_track[labels_per_track > 1]
     if not inconsistent_tracks.empty:
@@ -49,6 +75,12 @@ def validate_metadata(metadata: pd.DataFrame) -> None:
             f"Inconsistent track_id values include: {examples}"
         )
 
+    unique_tracks = metadata["track_id"].nunique()
+    if unique_tracks < 4:
+        raise DatasetValidationError(
+            "At least four distinct original tracks are required to create "
+            "non-empty training, validation, and test partitions."
+        )
 
 
 def validate_genre_coverage(
@@ -112,9 +144,35 @@ def split_by_track(
         random_state=random_seed,
     )
     folds = list(splitter.split(tracks["track_id"], tracks["genre"]))
-    validation_track_ids = set(tracks.iloc[folds[5][1]]["track_id"])
-    test_track_ids = set(tracks.iloc[folds[6][1]]["track_id"])
-    train_track_ids = set(tracks["track_id"]) - validation_track_ids - test_track_ids
+    if "artist_id" in metadata and metadata["artist_id"].notna().any():
+        artists = metadata.dropna(subset=["artist_id"])[["track_id", "artist_id"]].copy()
+        artists["artist_id"] = artists["artist_id"].astype(str).str.strip()
+        artists = artists[artists["artist_id"] != ""].drop_duplicates()
+        if artists["track_id"].duplicated().any():
+            raise DatasetValidationError("A track has conflicting artist identifiers.")
+        by_track = artists.set_index("track_id")["artist_id"]
+        groups = tracks["track_id"].map(by_track).map(
+            lambda value: f"artist:{value}" if pd.notna(value) else None
+        ).fillna("track:" + tracks["track_id"].astype(str))
+        if groups.duplicated().any():
+            grouped = StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=random_seed)
+            folds = list(grouped.split(tracks, tracks["genre"], groups))
+
+    genres = set(tracks["genre"])
+    for validation_fold, test_fold in [(5, 6)] + [
+        (a, b) for a in range(7) for b in range(a + 1, 7) if (a, b) != (5, 6)
+    ]:
+        validation_rows = tracks.iloc[folds[validation_fold][1]]
+        test_rows = tracks.iloc[folds[test_fold][1]]
+        train_rows = tracks.drop(validation_rows.index.union(test_rows.index))
+        if all(set(rows["genre"]) == genres for rows in (train_rows, validation_rows, test_rows)):
+            break
+    else:
+        raise DatasetValidationError("No artist-disjoint fold pair covers all genres with this seed.")
+
+    validation_track_ids = set(validation_rows["track_id"])
+    test_track_ids = set(test_rows["track_id"])
+    train_track_ids = set(train_rows["track_id"])
 
     train = metadata[metadata["track_id"].isin(train_track_ids)].copy()
     validation = metadata[metadata["track_id"].isin(validation_track_ids)].copy()

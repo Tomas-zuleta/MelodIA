@@ -1,0 +1,301 @@
+track_id,file_path,genre,dataset_name,source,license,artist_id
+mtg:1406400,ai/dataset/raw/mtg/1406400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1406400,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_430269
+mtg:74000,ai/dataset/raw/mtg/74000.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/74000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005240
+mtg:1076600,ai/dataset/raw/mtg/1076600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1076600,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_336640
+mtg:366100,ai/dataset/raw/mtg/366100.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/366100,http://creativecommons.org/licenses/by/3.0/,mtg:artist_341393
+mtg:1333600,ai/dataset/raw/mtg/1333600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1333600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_431744
+mtg:604700,ai/dataset/raw/mtg/604700.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/604700,http://creativecommons.org/licenses/by/3.0/,mtg:artist_341393
+mtg:1326800,ai/dataset/raw/mtg/1326800.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1326800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_437778
+mtg:1098500,ai/dataset/raw/mtg/1098500.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/1098500,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_341346
+mtg:1249300,ai/dataset/raw/mtg/1249300.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1249300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_475209
+mtg:1321300,ai/dataset/raw/mtg/1321300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1321300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_487713
+mtg:101000,ai/dataset/raw/mtg/101000.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/101000,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_336995
+mtg:1277700,ai/dataset/raw/mtg/1277700.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1277700,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_481486
+mtg:142200,ai/dataset/raw/mtg/142200.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/142200,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_338464
+mtg:184600,ai/dataset/raw/mtg/184600.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/184600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_340355
+mtg:1079400,ai/dataset/raw/mtg/1079400.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1079400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005240
+mtg:1400500,ai/dataset/raw/mtg/1400500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1400500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_001336
+mtg:1236300,ai/dataset/raw/mtg/1236300.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1236300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_456900
+mtg:501500,ai/dataset/raw/mtg/501500.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/501500,http://creativecommons.org/licenses/by/3.0/,mtg:artist_345806
+mtg:847200,ai/dataset/raw/mtg/847200.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/847200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_347673
+mtg:1398800,ai/dataset/raw/mtg/1398800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1398800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_439371
+mtg:659900,ai/dataset/raw/mtg/659900.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/659900,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_359034
+mtg:1368300,ai/dataset/raw/mtg/1368300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1368300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_346154
+mtg:1277800,ai/dataset/raw/mtg/1277800.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1277800,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_481486
+mtg:80500,ai/dataset/raw/mtg/80500.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/80500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_001935
+mtg:338000,ai/dataset/raw/mtg/338000.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/338000,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_349959
+mtg:400400,ai/dataset/raw/mtg/400400.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/400400,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_340913
+mtg:945200,ai/dataset/raw/mtg/945200.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/945200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_421686
+mtg:124700,ai/dataset/raw/mtg/124700.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/124700,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_337775
+mtg:75200,ai/dataset/raw/mtg/75200.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/75200,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_007320
+mtg:925400,ai/dataset/raw/mtg/925400.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/925400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_359034
+mtg:174900,ai/dataset/raw/mtg/174900.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/174900,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_339923
+mtg:1123300,ai/dataset/raw/mtg/1123300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1123300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_007506
+mtg:1084200,ai/dataset/raw/mtg/1084200.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1084200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_439398
+mtg:1100200,ai/dataset/raw/mtg/1100200.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1100200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_435725
+mtg:1086700,ai/dataset/raw/mtg/1086700.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1086700,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_439336
+mtg:373300,ai/dataset/raw/mtg/373300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/373300,http://creativecommons.org/licenses/by/3.0/,mtg:artist_340121
+mtg:1417200,ai/dataset/raw/mtg/1417200.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1417200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_441157
+mtg:322100,ai/dataset/raw/mtg/322100.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/322100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_349315
+mtg:1270100,ai/dataset/raw/mtg/1270100.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1270100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_466600
+mtg:1072900,ai/dataset/raw/mtg/1072900.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1072900,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_354832
+mtg:317200,ai/dataset/raw/mtg/317200.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/317200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_349182
+mtg:810900,ai/dataset/raw/mtg/810900.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/810900,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005279
+mtg:1036200,ai/dataset/raw/mtg/1036200.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1036200,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_434246
+mtg:192600,ai/dataset/raw/mtg/192600.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/192600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_007907
+mtg:1337800,ai/dataset/raw/mtg/1337800.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1337800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_488990
+mtg:468500,ai/dataset/raw/mtg/468500.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/468500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_355519
+mtg:1310500,ai/dataset/raw/mtg/1310500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1310500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_341642
+mtg:49100,ai/dataset/raw/mtg/49100.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/49100,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_006808
+mtg:116600,ai/dataset/raw/mtg/116600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/116600,http://creativecommons.org/licenses/by/3.0/,mtg:artist_006186
+mtg:840600,ai/dataset/raw/mtg/840600.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/840600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_371725
+mtg:460300,ai/dataset/raw/mtg/460300.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/460300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_354858
+mtg:1131100,ai/dataset/raw/mtg/1131100.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1131100,http://creativecommons.org/licenses/by/3.0/,mtg:artist_367979
+mtg:895500,ai/dataset/raw/mtg/895500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/895500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_003513
+mtg:397700,ai/dataset/raw/mtg/397700.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/397700,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_005390
+mtg:16000,ai/dataset/raw/mtg/16000.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/16000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_002324
+mtg:400000,ai/dataset/raw/mtg/400000.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/400000,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_351521
+mtg:332400,ai/dataset/raw/mtg/332400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/332400,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_347613
+mtg:1079300,ai/dataset/raw/mtg/1079300.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1079300,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_363878
+mtg:89300,ai/dataset/raw/mtg/89300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/89300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_004337
+mtg:1071300,ai/dataset/raw/mtg/1071300.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/1071300,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_341346
+mtg:1027900,ai/dataset/raw/mtg/1027900.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1027900,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_348448
+mtg:1395500,ai/dataset/raw/mtg/1395500.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1395500,http://creativecommons.org/licenses/by/3.0/,mtg:artist_455057
+mtg:1314100,ai/dataset/raw/mtg/1314100.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1314100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_466600
+mtg:402800,ai/dataset/raw/mtg/402800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/402800,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_000087
+mtg:1046600,ai/dataset/raw/mtg/1046600.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1046600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_435524
+mtg:103300,ai/dataset/raw/mtg/103300.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/103300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_337088
+mtg:818600,ai/dataset/raw/mtg/818600.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/818600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_002740
+mtg:436400,ai/dataset/raw/mtg/436400.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/436400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_002443
+mtg:903600,ai/dataset/raw/mtg/903600.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/903600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_347673
+mtg:1317900,ai/dataset/raw/mtg/1317900.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1317900,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_001166
+mtg:111600,ai/dataset/raw/mtg/111600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/111600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_337391
+mtg:221400,ai/dataset/raw/mtg/221400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/221400,http://creativecommons.org/licenses/by/3.0/,mtg:artist_342174
+mtg:199300,ai/dataset/raw/mtg/199300.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/199300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_341025
+mtg:490800,ai/dataset/raw/mtg/490800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/490800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_355954
+mtg:1400800,ai/dataset/raw/mtg/1400800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1400800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_423996
+mtg:1096800,ai/dataset/raw/mtg/1096800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1096800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_376671
+mtg:1030300,ai/dataset/raw/mtg/1030300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1030300,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_431420
+mtg:1397900,ai/dataset/raw/mtg/1397900.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1397900,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_494123
+mtg:1304400,ai/dataset/raw/mtg/1304400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1304400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005373
+mtg:1385200,ai/dataset/raw/mtg/1385200.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1385200,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_435290
+mtg:311400,ai/dataset/raw/mtg/311400.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/311400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_341025
+mtg:1346500,ai/dataset/raw/mtg/1346500.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1346500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_466600
+mtg:210600,ai/dataset/raw/mtg/210600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/210600,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_004820
+mtg:1066800,ai/dataset/raw/mtg/1066800.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1066800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_437571
+mtg:296700,ai/dataset/raw/mtg/296700.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/296700,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_348102
+mtg:1110500,ai/dataset/raw/mtg/1110500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1110500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_441505
+mtg:1069500,ai/dataset/raw/mtg/1069500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1069500,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_362552
+mtg:166300,ai/dataset/raw/mtg/166300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/166300,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_337627
+mtg:1082100,ai/dataset/raw/mtg/1082100.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1082100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_439398
+mtg:38400,ai/dataset/raw/mtg/38400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/38400,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_005160
+mtg:1109900,ai/dataset/raw/mtg/1109900.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1109900,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_441505
+mtg:752300,ai/dataset/raw/mtg/752300.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/752300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_347673
+mtg:272800,ai/dataset/raw/mtg/272800.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/272800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_347166
+mtg:1349100,ai/dataset/raw/mtg/1349100.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1349100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_001336
+mtg:757500,ai/dataset/raw/mtg/757500.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/757500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_365142
+mtg:1162600,ai/dataset/raw/mtg/1162600.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1162600,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_007805
+mtg:1149700,ai/dataset/raw/mtg/1149700.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1149700,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_369146
+mtg:89400,ai/dataset/raw/mtg/89400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/89400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_004337
+mtg:1396500,ai/dataset/raw/mtg/1396500.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1396500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_361044
+mtg:822300,ai/dataset/raw/mtg/822300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/822300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_355630
+mtg:1330500,ai/dataset/raw/mtg/1330500.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1330500,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_352844
+mtg:1116400,ai/dataset/raw/mtg/1116400.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1116400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_437998
+mtg:863700,ai/dataset/raw/mtg/863700.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/863700,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_366862
+mtg:1093500,ai/dataset/raw/mtg/1093500.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1093500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_438938
+mtg:1157600,ai/dataset/raw/mtg/1157600.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1157600,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_454720
+mtg:1197000,ai/dataset/raw/mtg/1197000.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1197000,http://creativecommons.org/licenses/by/3.0/,mtg:artist_461903
+mtg:484000,ai/dataset/raw/mtg/484000.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/484000,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_355745
+mtg:1073700,ai/dataset/raw/mtg/1073700.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1073700,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_337741
+mtg:248500,ai/dataset/raw/mtg/248500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/248500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_343428
+mtg:151100,ai/dataset/raw/mtg/151100.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/151100,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_338247
+mtg:5700,ai/dataset/raw/mtg/5700.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/5700,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_000797
+mtg:451400,ai/dataset/raw/mtg/451400.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/451400,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_337565
+mtg:80800,ai/dataset/raw/mtg/80800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/80800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_001336
+mtg:1002000,ai/dataset/raw/mtg/1002000.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1002000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_375104
+mtg:159600,ai/dataset/raw/mtg/159600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/159600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005324
+mtg:633200,ai/dataset/raw/mtg/633200.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/633200,http://creativecommons.org/licenses/by/3.0/,mtg:artist_340121
+mtg:1088000,ai/dataset/raw/mtg/1088000.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1088000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_361454
+mtg:1114500,ai/dataset/raw/mtg/1114500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1114500,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_443135
+mtg:259900,ai/dataset/raw/mtg/259900.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/259900,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_346808
+mtg:1168500,ai/dataset/raw/mtg/1168500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1168500,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_455057
+mtg:310400,ai/dataset/raw/mtg/310400.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/310400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_339313
+mtg:1273900,ai/dataset/raw/mtg/1273900.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1273900,http://creativecommons.org/licenses/by/3.0/,mtg:artist_343154
+mtg:86200,ai/dataset/raw/mtg/86200.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/86200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005071
+mtg:307100,ai/dataset/raw/mtg/307100.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/307100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_007783
+mtg:802300,ai/dataset/raw/mtg/802300.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/802300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_359034
+mtg:141800,ai/dataset/raw/mtg/141800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/141800,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_338444
+mtg:1225500,ai/dataset/raw/mtg/1225500.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1225500,http://creativecommons.org/licenses/by/3.0/,mtg:artist_467520
+mtg:1378100,ai/dataset/raw/mtg/1378100.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1378100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_493403
+mtg:1009600,ai/dataset/raw/mtg/1009600.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1009600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_431065
+mtg:1118600,ai/dataset/raw/mtg/1118600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1118600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_423996
+mtg:47400,ai/dataset/raw/mtg/47400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/47400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005721
+mtg:1014400,ai/dataset/raw/mtg/1014400.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1014400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_007584
+mtg:394600,ai/dataset/raw/mtg/394600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/394600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_340435
+mtg:514000,ai/dataset/raw/mtg/514000.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/514000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_356417
+mtg:168800,ai/dataset/raw/mtg/168800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/168800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_338660
+mtg:1345300,ai/dataset/raw/mtg/1345300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1345300,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_490031
+mtg:954500,ai/dataset/raw/mtg/954500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/954500,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_359617
+mtg:1231600,ai/dataset/raw/mtg/1231600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1231600,http://creativecommons.org/licenses/by/3.0/,mtg:artist_437945
+mtg:1110000,ai/dataset/raw/mtg/1110000.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1110000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_441505
+mtg:1311300,ai/dataset/raw/mtg/1311300.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1311300,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_463410
+mtg:94700,ai/dataset/raw/mtg/94700.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/94700,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_007338
+mtg:1125400,ai/dataset/raw/mtg/1125400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1125400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_423996
+mtg:319100,ai/dataset/raw/mtg/319100.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/319100,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_349182
+mtg:1115700,ai/dataset/raw/mtg/1115700.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1115700,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_441505
+mtg:1150900,ai/dataset/raw/mtg/1150900.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1150900,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_440452
+mtg:1054100,ai/dataset/raw/mtg/1054100.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1054100,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_436354
+mtg:1112000,ai/dataset/raw/mtg/1112000.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1112000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_441505
+mtg:1115400,ai/dataset/raw/mtg/1115400.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/1115400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_360275
+mtg:365700,ai/dataset/raw/mtg/365700.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/365700,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_351221
+mtg:1413400,ai/dataset/raw/mtg/1413400.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1413400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_496366
+mtg:1343400,ai/dataset/raw/mtg/1343400.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1343400,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_488990
+mtg:253900,ai/dataset/raw/mtg/253900.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/253900,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_345082
+mtg:661300,ai/dataset/raw/mtg/661300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/661300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_008094
+mtg:362500,ai/dataset/raw/mtg/362500.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/362500,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_337741
+mtg:1048300,ai/dataset/raw/mtg/1048300.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1048300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_435725
+mtg:1124800,ai/dataset/raw/mtg/1124800.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1124800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_443377
+mtg:146600,ai/dataset/raw/mtg/146600.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/146600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_338059
+mtg:1126700,ai/dataset/raw/mtg/1126700.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/1126700,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_341346
+mtg:1110300,ai/dataset/raw/mtg/1110300.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1110300,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_438392
+mtg:1385300,ai/dataset/raw/mtg/1385300.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1385300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_368389
+mtg:1381000,ai/dataset/raw/mtg/1381000.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1381000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_475732
+mtg:202200,ai/dataset/raw/mtg/202200.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/202200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_008094
+mtg:1315900,ai/dataset/raw/mtg/1315900.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1315900,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_354516
+mtg:1266300,ai/dataset/raw/mtg/1266300.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/1266300,http://creativecommons.org/licenses/by/3.0/,mtg:artist_480331
+mtg:1095600,ai/dataset/raw/mtg/1095600.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1095600,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_436423
+mtg:1121400,ai/dataset/raw/mtg/1121400.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1121400,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_443553
+mtg:1219600,ai/dataset/raw/mtg/1219600.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1219600,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_348759
+mtg:1085600,ai/dataset/raw/mtg/1085600.mp3,jazz,MTG-Jamendo,http://www.jamendo.com/track/1085600,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_360077
+mtg:1221300,ai/dataset/raw/mtg/1221300.mp3,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1221300,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_350065
+mtg:348700,ai/dataset/raw/mtg/348700.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/348700,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_350520
+mtg:45500,ai/dataset/raw/mtg/45500.mp3,rock,MTG-Jamendo,http://www.jamendo.com/track/45500,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_004713
+mtg:1012600,ai/dataset/raw/mtg/1012600.mp3,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1012600,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_431101
+mtg:1355200,ai/dataset/raw/mtg/1355200.mp3,pop,MTG-Jamendo,http://www.jamendo.com/track/1355200,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_488261
+mtg:950100,ai/dataset/raw/mtg/950100.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/950100,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_357317
+mtg:1415800,ai/dataset/raw/mtg/1415800.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/1415800,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005987
+mtg:872000,ai/dataset/raw/mtg/872000.mp3,electronica,MTG-Jamendo,http://www.jamendo.com/track/872000,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_362636
+mtg:126059,ai/dataset/raw/mtg-clips/126059.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/126059,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_003799
+mtg:12823,ai/dataset/raw/mtg-clips/12823.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/12823,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_001907
+mtg:208652,ai/dataset/raw/mtg-clips/208652.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/208652,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_005390
+mtg:228864,ai/dataset/raw/mtg-clips/228864.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/228864,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_342706
+mtg:1135390,ai/dataset/raw/mtg-clips/1135390.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/1135390,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_370748
+mtg:715786,ai/dataset/raw/mtg-clips/715786.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/715786,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_000087
+mtg:1297131,ai/dataset/raw/mtg-clips/1297131.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/1297131,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_439289
+mtg:225042,ai/dataset/raw/mtg-clips/225042.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/225042,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_004365
+mtg:1078373,ai/dataset/raw/mtg-clips/1078373.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/1078373,http://creativecommons.org/licenses/by/3.0/,mtg:artist_342174
+mtg:1147848,ai/dataset/raw/mtg-clips/1147848.flac,electronica,MTG-Jamendo,http://www.jamendo.com/track/1147848,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_358348
+mtg:1203975,ai/dataset/raw/mtg-clips/1203975.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1203975,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_457219
+mtg:642166,ai/dataset/raw/mtg-clips/642166.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/642166,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_362723
+mtg:1348739,ai/dataset/raw/mtg-clips/1348739.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1348739,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_443418
+mtg:1124511,ai/dataset/raw/mtg-clips/1124511.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1124511,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_443813
+mtg:1046589,ai/dataset/raw/mtg-clips/1046589.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1046589,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_435524
+mtg:1217160,ai/dataset/raw/mtg-clips/1217160.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1217160,http://creativecommons.org/licenses/by/3.0/,mtg:artist_441694
+mtg:1417793,ai/dataset/raw/mtg-clips/1417793.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1417793,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_467232
+mtg:1044168,ai/dataset/raw/mtg-clips/1044168.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1044168,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_371390
+mtg:1125687,ai/dataset/raw/mtg-clips/1125687.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/1125687,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_375104
+mtg:199501,ai/dataset/raw/mtg-clips/199501.flac,rock,MTG-Jamendo,http://www.jamendo.com/track/199501,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_007907
+mtg:362371,ai/dataset/raw/mtg-clips/362371.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/362371,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_348448
+mtg:1388881,ai/dataset/raw/mtg-clips/1388881.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/1388881,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_007805
+mtg:1105055,ai/dataset/raw/mtg-clips/1105055.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/1105055,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_341226
+mtg:1094477,ai/dataset/raw/mtg-clips/1094477.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/1094477,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_378695
+mtg:470558,ai/dataset/raw/mtg-clips/470558.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/470558,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_348850
+mtg:162044,ai/dataset/raw/mtg-clips/162044.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/162044,http://creativecommons.org/licenses/by/3.0/,mtg:artist_007872
+mtg:1150899,ai/dataset/raw/mtg-clips/1150899.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/1150899,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_440452
+mtg:48165,ai/dataset/raw/mtg-clips/48165.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/48165,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_006741
+mtg:1057427,ai/dataset/raw/mtg-clips/1057427.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/1057427,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_436872
+mtg:250375,ai/dataset/raw/mtg-clips/250375.flac,pop,MTG-Jamendo,http://www.jamendo.com/track/250375,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_344869
+mtg:401916,ai/dataset/raw/mtg-clips/401916.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/401916,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_349889
+mtg:202258,ai/dataset/raw/mtg-clips/202258.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/202258,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_336871
+mtg:12850,ai/dataset/raw/mtg-clips/12850.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/12850,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_000797
+mtg:98299,ai/dataset/raw/mtg-clips/98299.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/98299,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_336901
+mtg:1255515,ai/dataset/raw/mtg-clips/1255515.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/1255515,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_479233
+mtg:1303081,ai/dataset/raw/mtg-clips/1303081.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/1303081,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_485924
+mtg:1212579,ai/dataset/raw/mtg-clips/1212579.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/1212579,http://creativecommons.org/licenses/by/3.0/,mtg:artist_350969
+mtg:1101297,ai/dataset/raw/mtg-clips/1101297.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/1101297,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_366162
+mtg:1295417,ai/dataset/raw/mtg-clips/1295417.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/1295417,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_479278
+mtg:1372079,ai/dataset/raw/mtg-clips/1372079.flac,rnb,MTG-Jamendo,http://www.jamendo.com/track/1372079,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_492919
+mtg:1323881,ai/dataset/raw/mtg-clips/1323881.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1323881,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_486550
+mtg:25250,ai/dataset/raw/mtg-clips/25250.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/25250,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_002740
+mtg:150962,ai/dataset/raw/mtg-clips/150962.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/150962,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_338247
+mtg:695266,ai/dataset/raw/mtg-clips/695266.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/695266,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_349709
+mtg:25225,ai/dataset/raw/mtg-clips/25225.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/25225,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_003786
+mtg:1274168,ai/dataset/raw/mtg-clips/1274168.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1274168,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_007872
+mtg:1371318,ai/dataset/raw/mtg-clips/1371318.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/1371318,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_441157
+mtg:334664,ai/dataset/raw/mtg-clips/334664.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/334664,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_349852
+mtg:259828,ai/dataset/raw/mtg-clips/259828.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/259828,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_346808
+mtg:967565,ai/dataset/raw/mtg-clips/967565.flac,musica_clasica,MTG-Jamendo,http://www.jamendo.com/track/967565,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_342854
+mtg:1026859,ai/dataset/raw/mtg-clips/1026859.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/1026859,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_341346
+mtg:1058921,ai/dataset/raw/mtg-clips/1058921.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/1058921,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_362390
+mtg:922740,ai/dataset/raw/mtg-clips/922740.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/922740,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_343710
+mtg:1040987,ai/dataset/raw/mtg-clips/1040987.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/1040987,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_366701
+mtg:73991,ai/dataset/raw/mtg-clips/73991.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/73991,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_005240
+mtg:1321336,ai/dataset/raw/mtg-clips/1321336.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/1321336,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_428477
+mtg:114772,ai/dataset/raw/mtg-clips/114772.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/114772,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_337503
+mtg:166333,ai/dataset/raw/mtg-clips/166333.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/166333,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_008004
+mtg:1227375,ai/dataset/raw/mtg-clips/1227375.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/1227375,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_470592
+mtg:1033164,ai/dataset/raw/mtg-clips/1033164.flac,jazz,MTG-Jamendo,http://www.jamendo.com/track/1033164,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_432424
+mtg:332276,ai/dataset/raw/mtg-clips/332276.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/332276,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_003682
+mtg:1248676,ai/dataset/raw/mtg-clips/1248676.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/1248676,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_428874
+mtg:311123,ai/dataset/raw/mtg-clips/311123.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/311123,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_348740
+mtg:1351477,ai/dataset/raw/mtg-clips/1351477.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/1351477,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_490314
+mtg:1379398,ai/dataset/raw/mtg-clips/1379398.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/1379398,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_350433
+mtg:40150,ai/dataset/raw/mtg-clips/40150.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/40150,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_005634
+mtg:1351476,ai/dataset/raw/mtg-clips/1351476.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/1351476,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_490314
+mtg:1351478,ai/dataset/raw/mtg-clips/1351478.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/1351478,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_490314
+mtg:1351475,ai/dataset/raw/mtg-clips/1351475.flac,salsa,MTG-Jamendo,http://www.jamendo.com/track/1351475,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_490314
+mtg:1355277,ai/dataset/raw/mtg-clips/1355277.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1355277,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_488990
+mtg:647539,ai/dataset/raw/mtg-clips/647539.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/647539,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_359034
+mtg:1157595,ai/dataset/raw/mtg-clips/1157595.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1157595,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_454720
+mtg:1220577,ai/dataset/raw/mtg-clips/1220577.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1220577,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_003051
+mtg:1178795,ai/dataset/raw/mtg-clips/1178795.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1178795,http://creativecommons.org/licenses/by/3.0/,mtg:artist_356076
+mtg:1236294,ai/dataset/raw/mtg-clips/1236294.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1236294,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_456900
+mtg:1094445,ai/dataset/raw/mtg-clips/1094445.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1094445,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_359617
+mtg:199358,ai/dataset/raw/mtg-clips/199358.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/199358,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_341025
+mtg:73063,ai/dataset/raw/mtg-clips/73063.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/73063,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_007349
+mtg:1393825,ai/dataset/raw/mtg-clips/1393825.flac,hip_hop,MTG-Jamendo,http://www.jamendo.com/track/1393825,http://creativecommons.org/licenses/by/3.0/,mtg:artist_494429
+mtg:1046916,ai/dataset/raw/mtg-clips/1046916.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1046916,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_435322
+mtg:582651,ai/dataset/raw/mtg-clips/582651.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/582651,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_360054
+mtg:1009596,ai/dataset/raw/mtg-clips/1009596.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1009596,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_431065
+mtg:1241867,ai/dataset/raw/mtg-clips/1241867.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1241867,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_474956
+mtg:1058190,ai/dataset/raw/mtg-clips/1058190.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1058190,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_001212
+mtg:1405922,ai/dataset/raw/mtg-clips/1405922.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1405922,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_466627
+mtg:1310931,ai/dataset/raw/mtg-clips/1310931.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1310931,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_486800
+mtg:1377206,ai/dataset/raw/mtg-clips/1377206.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1377206,http://creativecommons.org/licenses/by-sa/3.0/,mtg:artist_493360
+mtg:1404938,ai/dataset/raw/mtg-clips/1404938.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/1404938,http://creativecommons.org/licenses/by-nc-sa/3.0/,mtg:artist_495923
+mtg:75002,ai/dataset/raw/mtg-clips/75002.flac,reggaeton,MTG-Jamendo,http://www.jamendo.com/track/75002,http://creativecommons.org/licenses/by-nc/3.0/,mtg:artist_005393
+"acmus:LUB:cassete01, lado a, 01 mimí, bambuco.wav",ai/dataset/raw/acmus-rh/rh_0001.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete01, lado a, 03 campanitas de mi pueblo (bambuco).wav",ai/dataset/raw/acmus-rh/rh_0002.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete01, lado a, 04 el espinaluno (bambuco).wav",ai/dataset/raw/acmus-rh/rh_0003.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete01, lado a, 08 pulgarcito (bambuco).wav",ai/dataset/raw/acmus-rh/rh_0007.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete01, lado b, 05 de lejos (bambuco).wav",ai/dataset/raw/acmus-rh/rh_0011.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete002, lado a, 04.wav",ai/dataset/raw/acmus-rh/rh_0017.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete005, lado b, 02 vida y obra de oriol rangel.wav",ai/dataset/raw/acmus-rh/rh_0022.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete005, lado b, 02 vida y obra de oriol rangel.wav",ai/dataset/raw/acmus-rh/rh_0025.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete006, lado a, 14 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0030.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0010, lado a, 01 programa_ santander musicolor rcn, radio santander.wav",ai/dataset/raw/acmus-rh/rh_0036.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0010, lado a, 01 programa_ santander musicolor rcn, radio santander.wav",ai/dataset/raw/acmus-rh/rh_0038.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0010, lado b, 01 programa_ santander musicolor rcn, radio santander.wav",ai/dataset/raw/acmus-rh/rh_0040.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado a, 02 [aunque las guerras no paren... (bambuco)].wav",ai/dataset/raw/acmus-rh/rh_0042.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado a, 03 [canta un tiple (bambuco)].wav",ai/dataset/raw/acmus-rh/rh_0043.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado a, 04 [la tarde asesina el día... (bambuco)] .wav",ai/dataset/raw/acmus-rh/rh_0044.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado a, 05 [el señor bambuco (bambuco)] .wav",ai/dataset/raw/acmus-rh/rh_0045.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado a, 06 [que le estará pasando (bambuco)] .wav",ai/dataset/raw/acmus-rh/rh_0046.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado a, 07 [recuerdos de amor (bambuco)] .wav",ai/dataset/raw/acmus-rh/rh_0047.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado a, 08 [cuando tu madre (bambuco)] .wav",ai/dataset/raw/acmus-rh/rh_0048.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado b, 01 [rosalinda(bambuco)].wav",ai/dataset/raw/acmus-rh/rh_0051.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0011, lado b, 08 [oiga amigo, sirvame un trago... (bambuco)].wav",ai/dataset/raw/acmus-rh/rh_0058.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0013, lado a, 05 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0066.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0013, lado a, 06 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0067.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0014, lado b, 01 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0074.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0013, lado b, 08 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0078.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0013, lado b, 09 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0079.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0013, lado b, 09 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0080.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0013, lado b, 11 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0081.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0014, lado a, 02 [pasillo instrumental].wav",ai/dataset/raw/acmus-rh/rh_0082.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0014, lado a, 04 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0083.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0014, lado a, 04 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0084.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0014, lado b, 05 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0090.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0014, lado b, 09 [bambuco instrumental]].wav",ai/dataset/raw/acmus-rh/rh_0093.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0020, lado a, 06 [bambuco instrumental].wav",ai/dataset/raw/acmus-rh/rh_0097.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,
+"acmus:LUB:cassete0021, lado b,12 [bambuco instrumental] .wav",ai/dataset/raw/acmus-rh/rh_0100.wav,bambuco,ACMUS-MIR,https://doi.org/10.5281/zenodo.3268961,CC BY-NC-SA 4.0,

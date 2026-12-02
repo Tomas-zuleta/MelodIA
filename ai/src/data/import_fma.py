@@ -99,18 +99,20 @@ def build_fma_manifest(
             skipped["missing_audio"] += 1
             continue
 
+        artist_id = row.get(("artist", "id"))
         rows.append(
             {
                 "track_id": f"fma:{track_id_number}",
                 "file_path": str(audio_path),
                 "genre": target_genre,
+                "artist_id": f"fma:{artist_id}" if pd.notna(artist_id) else None,
                 "dataset_name": "Free Music Archive",
                 "source": FMA_SOURCE,
                 "license": license_value,
             }
         )
 
-    return pd.DataFrame(rows, columns=MANIFEST_COLUMNS), skipped
+    return pd.DataFrame(rows, columns=[*MANIFEST_COLUMNS, "artist_id"]), skipped
 
 
 def import_fma_metadata(
@@ -156,7 +158,7 @@ def import_fma_metadata(
                     + ", ".join(sorted(duplicate_ids)[:5])
                 )
             imported = pd.concat(
-                [existing[MANIFEST_COLUMNS], imported],
+                [existing, imported],
                 ignore_index=True,
             )
 

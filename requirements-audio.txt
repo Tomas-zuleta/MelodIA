@@ -1,0 +1,6 @@
+# Shared audio and inference stack (Python 3.11)
+librosa>=0.10,<1.0
+numpy>=1.26,<2.0
+soundfile>=0.12.1,<1.0
+tensorflow>=2.18,<2.19
+numba==0.61.2

@@ -15,7 +15,7 @@ def make_manifest(tmp_path, missing_file: bool = False) -> pd.DataFrame:
             track_id = f"{genre}-{track_index}"
             audio_path = tmp_path / f"{track_id}.wav"
             if not (missing_file and track_index == 0 and genre_index == 0):
-                audio_path.write_bytes(b"test-audio-placeholder")
+                audio_path.write_bytes(track_id.encode("utf-8"))
             rows.append(
                 {
                     "track_id": track_id,

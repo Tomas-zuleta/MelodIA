@@ -3,15 +3,31 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from ..config import ARTIFACTS_DIR, GENRES, RANDOM_SEED
-from ..data.split_dataset import split_by_track, validate_metadata, validate_provenance, validate_genre_coverage
+from ..data.split_dataset import read_audio_manifest
+from ..data.split_dataset import split_by_track, validate_genre_coverage
 from ..training.train import _load_partition
 from .metrics import calculate_classification_metrics, save_evaluation_report
+
+
+def _load_classes_for_model(model_path: str | Path) -> list[str]:
+    """Recupera las clases del artefacto (labels.json al lado del modelo) o del canonico."""
+    labels_path = Path(model_path).with_suffix(".labels.json")
+    if labels_path.is_file():
+        try:
+            payload = json.loads(labels_path.read_text(encoding="utf-8"))
+            classes = payload.get("classes")
+            if isinstance(classes, list) and classes and all(isinstance(c, str) for c in classes):
+                return list(classes)
+        except (json.JSONDecodeError, OSError):
+            pass
+    return list(GENRES)
 
 
 def evaluate_cnn_model(
@@ -23,24 +39,7 @@ def evaluate_cnn_model(
     """Evaluate the saved CNN once on test recordings excluded from training."""
     import tensorflow as tf
 
-    metadata = pd.read_csv(metadata_path)
-    validate_metadata(metadata)
-    validate_provenance(metadata)
-    validate_genre_coverage(metadata, GENRES)
-
-    unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(GENRES))
-    if unknown_genres:
-        raise ValueError(
-            "Metadata contains genres that are not present in ai/labels.json: "
-            + ", ".join(unknown_genres)
-        )
-
-    _train_df, _validation_df, test_df = split_by_track(
-        metadata,
-        random_seed=random_seed,
-    )
-    genre_to_index = {genre: index for index, genre in enumerate(GENRES)}
-    x_test, y_test = _load_partition(test_df, genre_to_index)
+    metadata = read_audio_manifest(metadata_path)
 
     source = Path(model_path) if model_path else ARTIFACTS_DIR / "melodia_cnn.keras"
     source = source.expanduser().resolve()
@@ -49,13 +48,40 @@ def evaluate_cnn_model(
             f"Trained CNN model was not found at {source}. Train the model first."
         )
 
+    classes = _load_classes_for_model(source)
+    validate_genre_coverage(metadata, classes)
+
+    unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(classes))
+    if unknown_genres:
+        raise ValueError(
+            "Metadata contains genres that are not present in the model class list: "
+            + ", ".join(unknown_genres)
+        )
+
+    _train_df, _validation_df, test_df = split_by_track(
+        metadata,
+        random_seed=random_seed,
+    )
+    genre_to_index = {genre: index for index, genre in enumerate(classes)}
+
+    split_path = source.with_suffix(".partitions.csv")
+    if split_path.exists():
+        saved = pd.read_csv(split_path, dtype={"track_id": str})
+        keys = ["track_id", "genre", "sha256"]
+        for name, current in (("train", _train_df), ("validation", _validation_df), ("test", test_df)):
+            expected = saved.loc[saved["partition"] == name, keys].astype(str)
+            actual = current[keys].astype(str)
+            if sorted(expected.itertuples(index=False, name=None)) != sorted(actual.itertuples(index=False, name=None)):
+                raise ValueError(f"The {name} partition differs from the saved training run.")
+
+    x_test, y_test = _load_partition(test_df, genre_to_index)
     model = tf.keras.models.load_model(source, compile=False)
     probabilities = np.asarray(model.predict(x_test, verbose=0))
-    if probabilities.shape != (len(y_test), len(GENRES)):
+    if probabilities.shape != (len(y_test), len(classes)):
         raise ValueError("CNN predictions do not match the test rows and genre labels.")
 
     predictions = np.argmax(probabilities, axis=1)
-    metrics = calculate_classification_metrics(y_test, predictions, GENRES)
+    metrics = calculate_classification_metrics(y_test, predictions, classes)
     metrics["evaluation_track_ids"] = sorted(
         test_df["track_id"].astype(str).unique().tolist()
     )

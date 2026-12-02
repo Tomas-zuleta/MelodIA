@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import os
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 
@@ -19,7 +21,29 @@ class InferenceInputError(ValueError):
     """Raised when a log-Mel tensor does not match the model input contract."""
 
 
-DEFAULT_MODEL_PATH = ARTIFACTS_DIR / "melodia_cnn.keras"
+DEFAULT_MODEL_PATH = Path(os.environ.get("MELODIA_MODEL_PATH", ARTIFACTS_DIR / "melodia_cnn.keras"))
+
+
+def _load_trained_classes(model_path: str | Path) -> tuple[str, ...]:
+    """Recupera las clases del artefacto entrenado, con fallback al canonico.
+
+    Si el modelo fue entrenado sobre un subconjunto de las veinte clases
+    canonicas (por disponibilidad real de datos), se prioriza el listado
+    guardado junto al artefacto para no fabricar predicciones fuera de su
+    alcance. Si no existe, se usa el orden canonico de labels.json.
+    """
+    labels_path = Path(model_path).with_suffix(".labels.json")
+    if not labels_path.exists():
+        return GENRES
+    try:
+        payload = json.loads(labels_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ModelNotAvailableError(f"Cannot read model labels: {labels_path}") from exc
+    classes = payload.get("classes") if isinstance(payload, dict) else None
+    if (not isinstance(classes, list) or len(classes) < 2
+            or any(c not in GENRES for c in classes) or len(set(classes)) != len(classes)):
+        raise ModelNotAvailableError(f"Invalid model labels: {labels_path}")
+    return tuple(classes)
 
 
 def _load_model(model_path: str) -> Any:
@@ -76,6 +100,7 @@ def predict_log_mel(
     if not np.isfinite(features).all():
         raise InferenceInputError("Log-Mel input contains NaN or infinite values.")
 
+    classes = _load_trained_classes(model_path)
     resolved_path = str(Path(model_path).expanduser().resolve())
     model = _load_model(resolved_path)
 
@@ -83,9 +108,9 @@ def predict_log_mel(
         prediction = np.asarray(model.predict(features[np.newaxis, ...], verbose=0))
     except Exception as exc:
         raise ModelNotAvailableError("The CNN failed to execute inference.") from exc
-    if prediction.shape != (1, len(GENRES)):
+    if prediction.shape != (1, len(classes)):
         raise ModelNotAvailableError(
-            "The loaded CNN output does not match the canonical genre label count."
+            "The loaded CNN output does not match the trained genre label count."
         )
 
     probabilities = prediction[0].astype(np.float64)
@@ -101,10 +126,10 @@ def predict_log_mel(
     probabilities /= total
     best_index = int(np.argmax(probabilities))
     return {
-        "genre": GENRES[best_index],
+        "genre": classes[best_index],
         "confidence": float(probabilities[best_index]),
         "probabilities": [
             {"genre": genre, "probability": float(probability)}
-            for genre, probability in zip(GENRES, probabilities, strict=True)
+            for genre, probability in zip(classes, probabilities, strict=True)
         ],
     }

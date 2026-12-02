@@ -11,6 +11,7 @@ import pandas as pd
 
 from ..config import GENRES, RANDOM_SEED
 from .split_dataset import (
+    read_audio_manifest,
     validate_genre_coverage,
     split_by_track,
     validate_metadata,
@@ -28,7 +29,7 @@ def audit_dataset(
     if not manifest_path.is_file():
         raise FileNotFoundError(f"Dataset manifest was not found: {manifest_path}")
 
-    metadata = pd.read_csv(manifest_path)
+    metadata = read_audio_manifest(manifest_path) if check_files else pd.read_csv(manifest_path)
     validate_metadata(metadata)
     validate_provenance(metadata)
     validate_genre_coverage(metadata, GENRES)
@@ -39,24 +40,6 @@ def audit_dataset(
         raise ValueError(
             "Metadata contains genres that are not present in ai/labels.json: "
             + ", ".join(unknown_genres)
-        )
-
-    repository_root = Path(__file__).resolve().parents[3]
-    missing_files: list[str] = []
-    if check_files:
-        for value in metadata["file_path"].astype(str):
-            audio_path = Path(value).expanduser()
-            if not audio_path.is_absolute():
-                audio_path = repository_root / audio_path
-            if not audio_path.is_file():
-                missing_files.append(str(audio_path))
-
-    if missing_files:
-        preview = "\n".join(missing_files[:10])
-        suffix = "\n..." if len(missing_files) > 10 else ""
-        raise FileNotFoundError(
-            f"{len(missing_files)} audio file(s) referenced by the manifest are missing:\n"
-            f"{preview}{suffix}"
         )
 
     train, validation, test = split_by_track(
