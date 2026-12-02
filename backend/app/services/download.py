@@ -1,6 +1,8 @@
 """Descarga HTTPS con resolución y conexión al mismo destino validado."""
 
 import http.client
+import logging
+import shutil
 import os
 import re
 import subprocess
@@ -19,6 +21,9 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 from pydantic import HttpUrl, TypeAdapter, ValidationError
 
 from app.errors import APIError
+
+LOGGER = logging.getLogger(__name__)
+YOUTUBE_SLOTS = BoundedSemaphore(1)
 
 MAX_BYTES = 50_000_000
 DOWNLOAD_SECONDS = 30
@@ -204,6 +209,8 @@ def download_youtube(video, directory):
     # Do not enable on a public server without network/process isolation.
     if os.environ.get("MELODIA_ENABLE_YOUTUBE") != "1":
         raise APIError("YOUTUBE_DISABLED")
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        raise APIError("YOUTUBE_TOOLS_MISSING")
     output = Path(directory) / "youtube"
     command = [
         sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-playlist",
@@ -211,14 +218,27 @@ def download_youtube(video, directory):
         "--retries", "0", "--fragment-retries", "0", "--max-filesize", "50M",
         "--match-filter", "duration <= 600 & !is_live",
         "-f", "bestaudio[ext=m4a]/bestaudio",
+        "--download-sections", "*0-30",
         "-x", "--audio-format", "mp3", "--audio-quality", "5",
         "-o", str(output) + ".%(ext)s", "--",
         "https://www.youtube.com/watch?v=" + video,
     ]
+    if not YOUTUBE_SLOTS.acquire(blocking=False):
+        raise APIError("YOUTUBE_BUSY")
     try:
+        LOGGER.info("YouTube: obteniendo fragmento de 30 segundos")
         subprocess.run(command, check=True, timeout=90, capture_output=True)
-    except (OSError, subprocess.SubprocessError) as exc:
+        LOGGER.info("YouTube: descarga y conversión terminadas")
+    except subprocess.TimeoutExpired as exc:
+        LOGGER.warning("YouTube: tiempo de descarga agotado")
+        raise APIError("YOUTUBE_TIMEOUT") from exc
+    except subprocess.CalledProcessError as exc:
+        LOGGER.warning("YouTube: yt-dlp terminó con código %s: %s", exc.returncode, (exc.stderr or b"").decode("utf-8", errors="replace")[-1500:])
         raise APIError("YOUTUBE_SOURCE_ERROR") from exc
+    except OSError as exc:
+        raise APIError("YOUTUBE_SOURCE_ERROR") from exc
+    finally:
+        YOUTUBE_SLOTS.release()
     path = output.with_suffix(".mp3")
     if not path.is_file():
         raise APIError("YOUTUBE_SOURCE_ERROR")
