@@ -20,6 +20,12 @@ function genreName(genre) {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
+function isYoutube(value) {
+  try {
+    return ["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"].includes(new URL(value.trim()).hostname);
+  } catch { return false; }
+}
+
 function validateUrl(value) {
   if (!value.trim()) return "";
   try {
@@ -27,7 +33,7 @@ function validateUrl(value) {
     if (url.protocol !== "https:" || url.username || url.password) {
       return "Ingresa un enlace HTTPS público sin credenciales.";
     }
-    if (/^(?:.*\.)?(?:youtube\.com|youtu\.be|spotify\.com)$/i.test(url.hostname)) {
+    if (/^(?:.*\.)?(?:spotify\.com)$/i.test(url.hostname)) {
       return "Usa un enlace directo a un archivo MP3 o WAV.";
     }
     if (/\.(?:html?|m4a|mp4|ogg|flac|aac|webm|wma|zip)\/?$/i.test(url.pathname)) {
@@ -175,7 +181,7 @@ export default function App() {
         <section className="panel analyzer" aria-labelledby="analyzer-title" data-scroll-reveal="left">
           <div className="panel-heading">
             <span className="icon-box" aria-hidden="true"><FileMusic size={22} /></span>
-            <div><ScrollTitle id="analyzer-title" text="Analizar pista" /><p>Ingresa un enlace directo a tu audio.</p></div>
+            <div><ScrollTitle id="analyzer-title" text="Analizar pista" /><p>Ingresa un MP3, WAV o enlace de YouTube autorizado.</p></div>
           </div>
           <form onSubmit={analyze}>
             <label htmlFor="audio-url">Enlace de audio</label>
@@ -185,8 +191,8 @@ export default function App() {
               helperText={touched && problem ? problem : undefined}
               slotProps={{ htmlInput: { autoComplete: "url", spellCheck: false } }}
             />
-            <p className="format-note"><FileAudio size={15} /> MP3 o WAV <span>·</span> Máx. 50 MB <span>·</span> Mín. 10 s</p>
-            <AudioPlayer key={valid ? url.trim() : ""} url={valid ? url.trim() : ""} />
+            <p className="format-note"><FileAudio size={15} /> MP3, WAV o YouTube <span>·</span> Máx. 50 MB <span>·</span> Mín. 10 s</p>
+            {isYoutube(url) ? <p>Vista previa disponible en YouTube. Analiza únicamente audio autorizado.</p> : <AudioPlayer key={valid ? url.trim() : ""} url={valid ? url.trim() : ""} />}
             {error && <Alert severity="error" className="request-error">{error}</Alert>}
             <Button type="submit" variant="contained" fullWidth disableElevation disabled={!valid || busy}
               className="analyze-button" startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <Sparkles size={17} />}>
@@ -212,7 +218,7 @@ export default function App() {
       <section className="workflow" id="como-funciona" aria-labelledby="workflow-title" data-scroll-reveal="cards">
         <ScrollTitle id="workflow-title" text="Cómo funciona" icon={<CircleHelp size={20} aria-hidden="true" />} />
         <div className="workflow-grid">
-          <div><span className="icon-box" aria-hidden="true"><Link2 size={20} /></span><ScrollTitle as="h3" text="Comparte el enlace" /><p>Usa una URL pública HTTPS a un archivo MP3 o WAV autorizado.</p></div>
+          <div><span className="icon-box" aria-hidden="true"><Link2 size={20} /></span><ScrollTitle as="h3" text="Comparte el enlace" /><p>Usa una URL HTTPS a un MP3, WAV o video de YouTube autorizado.</p></div>
           <div><span className="icon-box" aria-hidden="true"><ScanLine size={20} /></span><ScrollTitle as="h3" text="Analizamos la señal" /><p>La red neuronal clasifica el audio a partir de un espectrograma Mel.</p></div>
           <div><span className="icon-box" aria-hidden="true"><ListMusic size={20} /></span><ScrollTitle as="h3" text="Explora el resultado" /><p>Consulta el género más probable, la distribución y el tempo estimado.</p></div>
         </div>
