@@ -1,6 +1,9 @@
 from fastapi import HTTPException
 
 ERRORS = {
+    "YOUTUBE_TOOLS_MISSING": (503, "Instala FFmpeg y FFprobe y reinicia el backend."),
+    "YOUTUBE_BUSY": (503, "Ya hay una descarga de YouTube en curso. Intenta más tarde."),
+    "YOUTUBE_TIMEOUT": (502, "YouTube no entregó el fragmento dentro de 90 segundos."),
     "YOUTUBE_DISABLED": (503, "Activa el modo local de YouTube para analizar audio autorizado."),
     "YOUTUBE_SOURCE_ERROR": (502, "No se pudo obtener el audio de YouTube. Verifica el enlace, yt-dlp y FFmpeg."),
     "INVALID_AUDIO_URL": (400, "La URL debe ser HTTPS, tener un destino público y apuntar a un MP3, WAV o video de YouTube válido."),
