@@ -1,7 +1,9 @@
 from fastapi import HTTPException
 
 ERRORS = {
-    "INVALID_AUDIO_URL": (400, "La URL debe ser HTTPS, tener un destino público y apuntar directamente a un MP3 o WAV."),
+    "YOUTUBE_DISABLED": (503, "Activa el modo local de YouTube para analizar audio autorizado."),
+    "YOUTUBE_SOURCE_ERROR": (502, "No se pudo obtener el audio de YouTube. Verifica el enlace, yt-dlp y FFmpeg."),
+    "INVALID_AUDIO_URL": (400, "La URL debe ser HTTPS, tener un destino público y apuntar a un MP3, WAV o video de YouTube válido."),
     "UNSUPPORTED_AUDIO": (400, "El contenido no es un MP3 o WAV válido."),
     "AUDIO_TOO_SHORT": (400, "El audio debe durar al menos 10 segundos."),
     "SILENT_AUDIO": (400, "El audio no contiene suficiente señal sonora."),
