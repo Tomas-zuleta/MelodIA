@@ -1,6 +1,7 @@
 from fastapi import HTTPException
 
 ERRORS = {
+    'ANALYSIS_BUSY': (503, 'Ya hay un análisis en curso. Espera a que termine.'),
     "YOUTUBE_TOOLS_MISSING": (503, "Instala FFmpeg y FFprobe y reinicia el backend."),
     "YOUTUBE_BUSY": (503, "Ya hay una descarga de YouTube en curso. Intenta más tarde."),
     "YOUTUBE_TIMEOUT": (502, "YouTube no entregó el fragmento dentro de 90 segundos."),
