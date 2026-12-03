@@ -21,7 +21,19 @@ class InferenceInputError(ValueError):
     """Raised when a log-Mel tensor does not match the model input contract."""
 
 
-DEFAULT_MODEL_PATH = Path(os.environ.get("MELODIA_MODEL_PATH", ARTIFACTS_DIR / "melodia_cnn.keras"))
+def _default_model_path() -> Path:
+    configured = os.environ.get("MELODIA_MODEL_PATH")
+    if configured:
+        return Path(configured)
+    candidates = (
+        ARTIFACTS_DIR / "melodia_cnn.keras",
+        ARTIFACTS_DIR / "artist_verified_salsa" / "cnn.keras",
+        ARTIFACTS_DIR / "demo" / "melodia_cnn.keras",
+    )
+    return next((path for path in candidates if path.is_file()), candidates[0])
+
+
+DEFAULT_MODEL_PATH = _default_model_path()
 
 
 def _load_trained_classes(model_path: str | Path) -> tuple[str, ...]:

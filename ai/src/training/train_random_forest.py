@@ -77,7 +77,7 @@ def train_random_forest(
         raise ValueError("n_estimators must be at least 1.")
 
     classes = _resolve_classes(classes)
-    metadata = read_audio_manifest(metadata_path)
+    metadata = read_audio_manifest(metadata_path, require_artist=True)
     validate_genre_coverage(metadata, classes)
     unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(classes))
     if unknown_genres:

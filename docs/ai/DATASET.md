@@ -1,5 +1,8 @@
 # Dataset de entrenamiento - MelodIA IA
 
+La ejecución vigente, sus particiones y la cobertura verificada se documentan en [Resultados](RESULTADOS.md). Las cifras y procedimientos siguientes corresponden al trabajo anterior.
+
+
 ## Resumen ejecutivo
 
 El dataset utilizado para entrenar y evaluar los modelos de MelodIA se construyo exclusivamente a partir de audios disponibles localmente, con procedencia y licencia verificables fila por fila. No se inventaron grabaciones, etiquetas, licencias ni conteos.

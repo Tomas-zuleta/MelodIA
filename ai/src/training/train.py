@@ -57,6 +57,41 @@ def _load_partition(
     return np.stack(features).astype(np.float32), np.asarray(labels, dtype=np.int64)
 
 
+def cached_batches(frame, mapping, batch_size, *, training=False, seed=42):
+    """Read one content-addressed spectrogram at a time, shuffle row indices only."""
+    import os
+    import tempfile
+    import tensorflow as tf
+    from ..config import DATASET_DIR, EXPECTED_LOG_MEL_SHAPE
+
+    cache = DATASET_DIR / "processed" / "logmel-v1"
+    cache.mkdir(parents=True, exist_ok=True)
+    rows = list(frame.itertuples(index=False))
+
+    def read(index):
+        row = rows[int(index)]
+        entry = cache / (row.sha256 + ".npy")
+        if not entry.exists():
+            data, rate = librosa.load(_repository_path(row.file_path), sr=None,
+                                      duration=ANALYSIS_SECONDS, mono=True)
+            mel, _ = preprocess_waveform(data, rate)
+            with tempfile.NamedTemporaryFile(dir=cache, delete=False) as tmp:
+                np.save(tmp, mel)
+            os.replace(tmp.name, entry)
+        return np.load(entry, allow_pickle=False), np.int64(mapping[row.genre])
+
+    def load(index):
+        mel, label = tf.numpy_function(read, [index], [tf.float32, tf.int64])
+        return tf.ensure_shape(mel, EXPECTED_LOG_MEL_SHAPE), tf.ensure_shape(label, ())
+
+    dataset = tf.data.Dataset.range(len(rows))
+    if training:
+        dataset = dataset.shuffle(len(rows), seed=seed)
+    options = tf.data.Options()
+    options.threading.private_threadpool_size = 1
+    return dataset.map(load).batch(batch_size).with_options(options).prefetch(1)
+
+
 def _resolve_classes(
     classes: Sequence[str] | None,
 ) -> list[str]:
@@ -82,7 +117,7 @@ def load_dataset_partitions(
     segments from the same recording from leaking across partitions.
     """
     classes = _resolve_classes(classes)
-    metadata = read_audio_manifest(metadata_path)
+    metadata = read_audio_manifest(metadata_path, require_artist=True)
     validate_genre_coverage(metadata, classes)
 
     unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(classes))
@@ -144,7 +179,7 @@ def train_model(
     metadata_path: str | Path,
     output_path: str | Path | None = None,
     epochs: int = 50,
-    batch_size: int = 16,
+    batch_size: int = 4,
     random_seed: int = RANDOM_SEED,
     classes: Sequence[str] | None = None,
 ) -> Path:
@@ -160,7 +195,7 @@ def train_model(
     import tensorflow as tf
 
     tf.keras.utils.set_random_seed(random_seed)
-    metadata = read_audio_manifest(metadata_path)
+    metadata = read_audio_manifest(metadata_path, require_artist=True)
     validate_genre_coverage(metadata, classes)
     unknown_genres = sorted(set(metadata["genre"].astype(str)) - set(classes))
     if unknown_genres:
@@ -174,12 +209,14 @@ def train_model(
         random_seed=random_seed,
     )
     genre_to_index = {genre: index for index, genre in enumerate(classes)}
-    (x_train, y_train) = _load_partition(train_df, genre_to_index)
-    (x_validation, y_validation) = _load_partition(validation_df, genre_to_index)
+    x_train = cached_batches(train_df, genre_to_index, batch_size, training=True, seed=random_seed)
+    counts = train_df.genre.value_counts()
+    weights = {i: len(train_df) / (len(classes) * counts[g]) for g, i in genre_to_index.items()}
+    validation = cached_batches(validation_df, genre_to_index, batch_size)
 
     destination = Path(output_path) if output_path else ARTIFACTS_DIR / "melodia_cnn.keras"
-    destination = fit_cnn_trials(x_train, y_train, x_validation, y_validation, num_classes,
-                                 destination, epochs, batch_size, random_seed)
+    destination = fit_cnn_trials(x_train, None, validation, None, num_classes,
+                                 destination, epochs, batch_size, random_seed, weights)
     _save_labels_and_config(destination, classes)
     partitions = pd.concat([frame.assign(partition=name) for name, frame in
                             (("train", train_df), ("validation", validation_df), ("test", test_df))])
@@ -188,7 +225,7 @@ def train_model(
 
 
 def fit_cnn_trials(x_train, y_train, x_validation, y_validation, num_classes,
-                   destination: Path, epochs: int, batch_size: int, random_seed: int) -> Path:
+                   destination: Path, epochs: int, batch_size: int, random_seed: int, weights=None) -> Path:
     """Compare two learning rates using validation loss on identical partitions."""
     import tensorflow as tf
     from matplotlib.figure import Figure
@@ -216,10 +253,11 @@ def fit_cnn_trials(x_train, y_train, x_validation, y_validation, num_classes,
         history = model.fit(
             x_train,
             y_train,
-            validation_data=(x_validation, y_validation),
+            validation_data=x_validation if y_validation is None else (x_validation, y_validation),
+            class_weight=weights,
             epochs=epochs,
             batch_size=batch_size,
-            shuffle=True,
+            shuffle=y_train is not None,
             callbacks=callbacks,
             verbose=2,
         )
@@ -270,7 +308,7 @@ def main() -> None:
     )
     parser.add_argument("--output", type=Path, default=None, help="Output .keras model path.")
     parser.add_argument("--epochs", type=int, default=50)
-    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--seed", type=int, default=RANDOM_SEED)
     parser.add_argument(
         "--classes",

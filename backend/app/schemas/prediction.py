@@ -20,7 +20,7 @@ class GenreProbability(BaseModel):
 
 
 class PredictResponse(BaseModel):
-    genre: str = Field(min_length=1)
+    genre: str | None = Field(min_length=1)
     confidence: float = Field(ge=0.0, le=1.0)
     probabilities: list[GenreProbability]
     tempo_bpm: float | None = Field(default=None, ge=0.0)
@@ -30,6 +30,7 @@ class PredictResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: str = "ok"
     model_available: bool
+    classes: list[str] = Field(default_factory=list)
 
 
 class ErrorDetail(BaseModel):

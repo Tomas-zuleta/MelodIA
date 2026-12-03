@@ -1,5 +1,8 @@
 # Entrenamiento de modelos - MelodIA IA
 
+La ejecución vigente, sus particiones y la cobertura verificada se documentan en [Resultados](RESULTADOS.md). Las cifras y procedimientos siguientes corresponden al trabajo anterior.
+
+
 ## Modelo principal: CNN (TensorFlow / Keras)
 
 La CNN es el modelo de produccion para clasificacion de generos musicales. Recibe un espectrograma log-Mel y devuelve una distribucion de probabilidades sobre las clases entrenadas mediante softmax.

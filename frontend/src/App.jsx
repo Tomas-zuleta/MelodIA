@@ -61,7 +61,7 @@ function GenreResults({ result, busy }) {
     </div>
     {result ? <div className="result-content" aria-live="polite">
       <div className="result-metrics">
-        <div><span>Género principal</span><strong>{genreName(result.genre)}</strong></div>
+        <div><span>Género principal</span><strong>{result.genre ? genreName(result.genre) : "Sin clasificación"}</strong></div>
         <div><span>Confianza</span><strong>{percent.format(result.confidence)}</strong></div>
         <div><span>Tempo</span><strong>{result.tempo_bpm == null ? "Sin estimación" : `${number.format(result.tempo_bpm)} BPM`}</strong></div>
       </div>
@@ -90,6 +90,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [classes, setClasses] = useState([]);
   const [health, setHealth] = useState("checking");
   const input = useRef(null);
   const requestInFlight = useRef(false);
@@ -100,7 +101,7 @@ export default function App() {
   useEffect(() => {
     let active = true;
     getHealth().then(
-      (data) => { if (active && !hasRequestedPrediction.current) setHealth(data?.model_available ? "ready" : "pending"); },
+      (data) => { if (active && !hasRequestedPrediction.current) { setClasses(data.classes ?? []); setHealth(data.model_available ? "ready" : "pending"); } },
       () => { if (active && !hasRequestedPrediction.current) setHealth("offline"); },
     );
     return () => { active = false; };
@@ -133,7 +134,9 @@ export default function App() {
     setError("");
     setResult(null);
     try {
-      setResult(await predictAudio(url.trim()));
+      const prediction = await predictAudio(url.trim());
+      setClasses(prediction.probabilities.map((item) => item.genre));
+      setResult(prediction);
       setHealth("ready");
     } catch (failure) {
       setError(failure.message);
@@ -175,7 +178,7 @@ export default function App() {
           </h1>
           <p className="hero-description">Pega el enlace de una pista para descubrir su género, la confianza de la clasificación y el tempo estimado.</p>
         </div>
-        <GenreCarousel genreName={genreName} />
+        {classes.length > 0 && <GenreCarousel key={classes.join(",")} classes={classes} genreName={genreName} />}
       </section>
       <div className="workspace" id="analizador">
         <section className="panel analyzer" aria-labelledby="analyzer-title" data-scroll-reveal="left">

@@ -1,5 +1,8 @@
 # MelodIA
 
+[Instalación Windows con modelo y frontend precompilados](docs/ai/INSTALACION.md) · [Resultados y cobertura por género](docs/ai/RESULTADOS.md)
+
+
 Aplicación web para clasificar géneros musicales mediante una CNN entrenada con espectrogramas log-Mel y comparar su rendimiento con un modelo Random Forest.
 
 ## Estructura

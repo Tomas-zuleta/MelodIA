@@ -30,7 +30,9 @@ MelodIA currently defines twenty target classes in `labels.json`: ten internatio
 
 - Publication/data landing page: https://recerca.uoc.edu/documentos/67a9c7cd19544708f8c73075
 - This resource describes audio, transcriptions, and annotations for ten bambuco recordings.
-- It may supplement a bambuco-specific experiment, but ten recordings are not sufficient to represent the full class or to split reliably into training, validation, and test sets. Review the record's access and license terms before use.
+- Zenodo record 10.5281/zenodo.3829091 confirms open access and CC BY 4.0 for the supplementary collection.
+- Its archive contains ten audio files identified by ACMUS-MIR recording IDs but no performer/artist identities. Seven are byte-identical to files already in the reviewed manifest; the other three are not represented there. Do not add them to artist-disjoint training unless identities for all recordings can be established.
+- The license is verified, but the collection does not resolve the missing bambuco artist metadata or provide enough independent, artist-identified coverage for this classifier.
 
 ## Required curation workflow
 

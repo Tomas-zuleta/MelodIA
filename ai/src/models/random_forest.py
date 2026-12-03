@@ -18,5 +18,5 @@ def build_random_forest(
         n_estimators=n_estimators,
         random_state=random_state,
         class_weight=class_weight,
-        n_jobs=-1,
+        n_jobs=1,
     )

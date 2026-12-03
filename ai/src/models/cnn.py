@@ -29,9 +29,11 @@ def build_cnn_model(
     import tensorflow as tf
 
     inputs = tf.keras.Input(shape=input_shape, name="log_mel_input")
-    x = inputs
+    x = tf.keras.layers.Rescaling(1 / 40.0, offset=1.0)(inputs)
+    x = tf.keras.layers.AveragePooling2D((2, 8))(x)
+    x = tf.keras.layers.GaussianNoise(0.05)(x)
 
-    for block_index, filters in enumerate((32, 64, 128), start=1):
+    for block_index, filters in enumerate((16, 24, 32), start=1):
         x = tf.keras.layers.Conv2D(
             filters=filters,
             kernel_size=(3, 3),
@@ -46,7 +48,9 @@ def build_cnn_model(
             name=f"max_pool_{block_index}",
         )(x)
 
-    x = tf.keras.layers.GlobalAveragePooling2D(name="global_average_pool")(x)
+    x = tf.keras.layers.Permute((1, 3, 2))(x)
+    x = tf.keras.layers.Reshape((8 * 32, -1))(x)
+    x = tf.keras.layers.GlobalAveragePooling1D(data_format="channels_first")(x)
     x = tf.keras.layers.Dense(128, activation="relu", name="dense_features")(x)
     x = tf.keras.layers.Dropout(0.4, name="dropout")(x)
     outputs = tf.keras.layers.Dense(

@@ -15,11 +15,14 @@ class DatasetValidationError(ValueError):
     """Raised when dataset metadata cannot be safely split."""
 
 
-def read_audio_manifest(path: str | Path) -> pd.DataFrame:
+def read_audio_manifest(path: str | Path, *, require_artist: bool = False) -> pd.DataFrame:
     """Drop exact copies within a recording and reject conflicting identities."""
     metadata = pd.read_csv(path)
     validate_metadata(metadata)
     validate_provenance(metadata)
+    if require_artist and ("artist_id" not in metadata or
+                           metadata.artist_id.fillna("").astype(str).str.strip().eq("").any()):
+        raise DatasetValidationError("Artist-disjoint training requires an artist_id for every recording.")
     root = Path(__file__).resolve().parents[3]
     identities = {}
     checksums = []

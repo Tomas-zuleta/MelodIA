@@ -1,16 +1,15 @@
 {
   "schema_version": 1,
-  "description": "Clases con las que realmente se pudo entrenar MelodIA usando solo datos verificados y disponibles localmente. Se excluyeron los generos sin audio suficiente (menos de 7 pistas originales) y los generos sin audio disponible; se documentan como bloqueo en el informe final.",
+  "description": "Classes with verified recordings in every artist-disjoint partition.",
   "classes": [
-    "bambuco",
-    "electronica",
     "hip_hop",
+    "reggaeton",
+    "pop",
+    "rock",
+    "electronica",
     "jazz",
     "musica_clasica",
-    "pop",
-    "reggaeton",
     "rnb",
-    "rock",
     "salsa"
   ]
 }

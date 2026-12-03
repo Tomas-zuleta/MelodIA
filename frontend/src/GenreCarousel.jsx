@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
-import labels from "../../ai/labels.json";
 import { playGenrePreview, PREVIEW_SECONDS } from "./genreAudio";
 import ScrollTitle from "./ScrollTitle";
 
@@ -11,7 +10,6 @@ const coverOrder = [
   "musica_clasica", "rnb", "merengue", "champeta",
   "porro", "bambuco", "currulao", "musica_popular_colombiana",
 ];
-const genres = [...labels.classes].sort((a, b) => coverOrder.indexOf(a) - coverOrder.indexOf(b));
 const offsets = [-2, -1, 0, 1, 2];
 const bars = [11, 19, 34, 55, 28, 15, 41, 62, 31, 18, 10];
 
@@ -28,7 +26,8 @@ function coverStyle(genre) {
   };
 }
 
-export default function GenreCarousel({ genreName }) {
+export default function GenreCarousel({ classes, genreName }) {
+  const genres = coverOrder.filter((genre) => classes.includes(genre));
   const [index, setIndex] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [soundError, setSoundError] = useState(false);
@@ -49,7 +48,7 @@ export default function GenreCarousel({ genreName }) {
       clearInterval(timer);
       motion.removeEventListener("change", sync);
     };
-  }, [soundEnabled]);
+  }, [soundEnabled, genres.length]);
 
   useEffect(() => {
     if (soundEnabled) return playGenrePreview(audioContext.current, genre);
@@ -90,7 +89,7 @@ export default function GenreCarousel({ genreName }) {
       <div className="genre-track" aria-hidden="true">
         {offsets.map((offset) => {
           const cardGenre = genres[(index + offset + genres.length) % genres.length];
-          return <div key={cardGenre} className="genre-slide" data-position={offset}>
+          return <div key={offset} className="genre-slide" data-position={offset}>
             <div className="genre-cover" style={coverStyle(cardGenre)} />
             <span>{genreName(cardGenre)}</span>
           </div>;
