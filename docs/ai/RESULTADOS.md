@@ -1,71 +1,58 @@
-# Resultados de evaluacion - MelodIA IA
+# Evaluación del clasificador de MelodIA
 
-## Modelo evaluado y alcance real
+## Resultado del 2 de diciembre de 2026
 
-Los modelos se entrenaron y evaluaron con datos reales verificados locales (300 segmentos, 296 pistas originales, 10 generos). Debido a un **bloqueo real de datos** documentado en `docs/ai/DATASET.md`, no fue posible cubrir los 20 generos aprobados: 10 generos no tienen audio autorizado disponible (merengue, vallenato, champeta, porro, musica_popular_colombiana) y 3 estan por debajo del minimo de 7 pistas originales requerido para particionar sin fuga (cumbia 1, currulao 1, trap 4). Los modelos cubren los 10 generos con datos suficientes.
+Con las nueve clases elegibles, la CNN obtuvo 28.95% de F1 macro en validación y el bosque 24.30%. Las dos arquitecturas usaron las mismas 263 grabaciones con licencia, atribución, identificador de artista y SHA-256. La división con semilla 42 contiene 189 pistas de entrenamiento, 37 de validación y 37 de prueba. Ningún identificador de artista, nombre normalizado, pista o SHA-256 cruza particiones. Chromaprint no encontró pares candidatos entre los 263 archivos.
 
-No se inventaron metricas, resultados ni etiquetas. Todos los valores a continuacion se obtuvieron ejecutando el pipeline sobre el conjunto de prueba independiente (42 pistas), nunca usado para entrenar ni ajustar hiperparametros.
+| Modelo | Exactitud de prueba | F1 macro | Recall macro |
+|---|---:|---:|---:|
+| CNN | 32.43% | 23.10% | 25.37% |
+| Random Forest | 27.03% | 20.21% | 24.81% |
 
-## Random Forest (modelo de referencia)
+| Género | Pistas de prueba | Recall CNN | Recall RF |
+|---|---:|---:|---:|
+| hip_hop | 4 | 25.0% | 25.0% |
+| reggaeton | 1 | 0.0% | 0.0% |
+| pop | 5 | 20.0% | 40.0% |
+| rock | 5 | 80.0% | 80.0% |
+| electronica | 12 | 33.3% | 8.3% |
+| jazz | 2 | 50.0% | 50.0% |
+| musica_clasica | 5 | 20.0% | 20.0% |
+| rnb | 2 | 0.0% | 0.0% |
+| salsa | 1 | 0.0% | 0.0% |
 
-- Pistas de prueba: 42
-- Exactitud (accuracy): 0.4286 (42.86%)
-- Precision macro: 0.3292
-- Recall macro: 0.3948
-- F1-score macro: 0.3304
-- Archivo: `ai/reports/random_forest_metrics.json`
-- Matriz de confusion: `ai/reports/random_forest_metrics.confusion.png`
-- Modelo: `ai/artifacts/melodia_random_forest.joblib`
+Las métricas evalúan la primera ventana con la clase más probable. Un ensayo adicional seleccionó por F1 macro de validación una mezcla de 90% CNN y 10% bosque: validación quedó en 45.95% de exactitud y 29.11% de F1 macro, frente a 45.95% y 28.95% para la CNN. En prueba obtuvo 32.43% de exactitud y 23.10% de F1 macro, sin superar la CNN; no se promovió.
 
-Metricas individuales por genero (precision / recall / F1, soporte):
-| Genero | Precision | Recall | F1 | Soporte |
-|---|---:|---:|---:|---:|
-| bambuco | 0.714 | 1.000 | 0.833 | 5 |
-| electronica | 0.667 | 0.182 | 0.286 | 11 |
-| hip_hop | 0.286 | 0.667 | 0.400 | 3 |
-| jazz | 0.200 | 0.500 | 0.286 | 2 |
-| musica_clasica | 0.800 | 0.800 | 0.800 | 5 |
-| pop | 0.125 | 0.200 | 0.154 | 5 |
-| reggaeton | 0.000 | 0.000 | 0.000 | 1 |
-| rnb | 0.000 | 0.000 | 0.000 | 1 |
-| rock | 0.500 | 0.600 | 0.545 | 5 |
-| salsa | 0.000 | 0.000 | 0.000 | 4 |
+Con umbral de 0.50, la CNN emitió un género en 10 de 37 pruebas y acertó 5. En validación emitió 13 de 37 y acertó 9. El conjunto de prueba contiene una sola pista de reggaeton y una de salsa, ambas mal clasificadas antes del rechazo. La meta del 80% global sigue pendiente. Las matrices de confusión y los resultados completos se incluyen en el paquete. El ensayo previo con ocho clases obtuvo 38.89% de exactitud y 34.07% de F1 macro con otras particiones.
 
-Observaciones: el Random Forest es un baseline modesto, fuertemente limitado por el tamaño reducido y el desbalance del conjunto de prueba (varios generos con 1-5 pistas de prueba). Sirve unicamente como modelo de comparacion (RF-25, RN-23).
+## Cobertura del manifiesto verificado
 
-## CNN (modelo principal)
+Pistas independientes según metadata_verified.csv. Para entrenar se exigen siete pistas por clase y representación en tres particiones disjuntas por artista.
 
-Estado: entrenamiento en curso sobre CPU. Cuando finalice, se reportaran aqui:
-- Exactitud, precision, recall, F1 y macro F1 sobre el conjunto de prueba (42 pistas).
-- Matriz de confusion (`ai/reports/cnn_metrics.confusion.png`).
-- Metricas individuales por genero.
-- Curvas de entrenamiento/validacion (`ai/artifacts/melodia_cnn.training.png`).
-- Modelo: `ai/artifacts/melodia_cnn.keras`.
+- Con modelo: electrónica 83, música clásica 37, pop 36, rock 36, hip hop 25, jazz 19, R&B 10, reggaeton 10 y salsa 7.
+- Bambuco tiene 31 grabaciones independientes en 35 segmentos. Falta la identidad del intérprete. El campo compositor no permite verificar la separación por artista. Se verificó la colección suplementaria CC BY 4.0 de Zenodo (10 pistas ACMUS-MIR), que no incluye identidad de intérprete: siete archivos son duplicados exactos del manifiesto y tres no están representados allí. No habilita una división segura por artista.
+- Trap tiene 4 pistas, cumbia 2 y currulao 1. Una cumbia y la única grabación de currulao carecen de identificador de artista.
+- Sin grabaciones verificadas en el manifiesto: drill, bachata, merengue, vallenato, champeta, porro y música popular colombiana.
 
-Nota sobre la meta del 80% (RNF-11, CA-28): es un objetivo a evaluar, no un resultado garantizado. Dado el volumen reducido de datos (296 pistas, 10 clases, desbalanceado) y el entrenamiento en CPU, es muy probable que la CNN no alcance el 80% de exactitud sobre el conjunto de prueba. Si no se alcanza, se documentara el incumplimiento real y se revisara el modelo sin usar los datos de prueba para ajustarlo (Plan.md seccion 9, riesgo 6).
+Se revisaron ACMUS-MIR, el archivo local de etiquetas de MTG-Jamendo y resultados de Openverse/Jamendo. La búsqueda de títulos por sí sola no verifica el género ni los derechos de un remix. Se incorporaron las grabaciones originales de Kevin MacLeod «No Frills Cumbia» (USUAN1100275) y «No Frills Salsa» (USUAN1100133), de Incompetech, bajo CC BY 4.0. El catálogo del autor identifica expresamente ambos ritmos; las pistas alternativas del mismo tema quedaron fuera. La CNN anterior de nueve géneros queda disponible en ai/artifacts/demo. Su evaluación histórica (31.71% de exactitud y 18.62% de F1 macro) usa clases y pistas distintas.
 
-## Comparacion de modelos
+## Entrenamiento y servicio
 
-Se genera con `ai.src.evaluation.compare_models` exigiendo que ambos modelos se evalúen sobre las mismas pistas de prueba y el mismo orden de clases (CA-35, CA-36). Resultado:
-- Archivo: `ai/reports/model_comparison.json`
+La CNN normaliza los decibelios dentro del modelo, reduce la resolución espacial antes de la primera convolución, conserva información por bandas y aplica ruido gaussiano durante el entrenamiento. Compara Adam a 0.001 y 0.0003, con planificación de tasa y parada temprana por pérdida de validación, hasta 40 épocas por candidato. Los pesos inversos a las frecuencias se calculan exclusivamente en entrenamiento. Los espectrogramas se calculan a demanda, se guardan por SHA-256 y se leen por lotes de cuatro con un lote de precarga. El bosque usa 300 árboles con un solo trabajador. Windows registró un máximo de 612.8 MiB de memoria residente para el proceso completo de entrenamiento de la CNN con caché parcialmente precalculada. El consumo total del sistema incluye otros procesos y queda sin medir.
 
-Se rellenara al finalizar el entrenamiento de la CNN.
+FastAPI analiza hasta tres ventanas de 30 segundos distribuidas sobre la pista, omite ventanas silenciosas y promedia las probabilidades. Devuelve la mediana de los BPM válidos. La entrada de YouTube conserva su límite previo de 30 segundos. Para probabilidades máximas inferiores a 0.50 devuelve género nulo, advertencia, BPM y distribución por clases. Este umbral no garantiza detectar todos los géneros desconocidos.
 
-## Verificacion de integración backend + IA
+## Pruebas de integración
 
-Se ejecuta `backend/tests/test_integration_real_audio.py`, que comprueba:
-- El backend procesa un archivo de audio real y genera un espectrograma log-Mel de dimensiones (128, 1292, 1).
-- La CNN devuelve una prediccion valida: genero, confianza y probabilidades que suman ~1 sobre las clases entrenadas.
-- El umbral de baja confianza (< 0.50) activa la advertencia correspondiente.
-- Los archivos temporales se eliminan despues del procesamiento.
+La suite Python pasó 96 pruebas. Vite compiló la interfaz de producción. Chrome envió las solicitudes siguientes a una instancia real de FastAPI. Las entradas locales usaron pistas autorizadas convertidas a WAV, con sustitución únicamente de la descarga. Las entradas remotas usaron el servidor original. Las cumbias están fuera de las clases del modelo.
 
-Requisito previo: el archivo `ai/artifacts/melodia_cnn.keras` debe existir (entrenamiento finalizado).
+| Entrada esperada | Origen | HTTP | Género devuelto | Confianza |
+|---|---|---:|---|---:|
+| reggaeton | mtg:1377206 (WAV local) | 200 | Rechazo | 28.03% |
+| rock | mtg:1079300 (WAV local) | 200 | rock | 76.72% |
+| salsa | mtg:1351477 (WAV local) | 200 | Rechazo | 39.67% |
+| cumbia | acmus:Concierto encuentro 2008:restantes concierto encuentro 2008, 07 pista 7.wma (WAV local) | 200 | Rechazo | 16.81% |
+| reggaeton | mtg:1377206 (MP3 remoto) | 200 | Rechazo | 23.38% |
+| cumbia | isrc:USUAN1100275 (MP3 remoto) | 200 | Rechazo | 21.83% |
 
-## Reproducibilidad
-
-- Semilla fija: 42.
-- Division de datos registrada en `melodia_cnn.partitions.csv` (train/validacion/prueba por track_id).
-- Configuracion de preprocesamiento guardada en `melodia_preprocessing_config.json` (idéntica en entrenamiento e inferencia).
-- Orden de etiquetas guardado en `melodia_labels.json`.
-- Dos tasas de aprendizaje comparadas (1e-3 y 3e-4) sobre identicas particiones; se eligio la de menor perdida de validacion.
-- El conjunto de prueba nunca se uso para entrenamiento ni seleccion de pesos.
+La solicitud real de FastAPI a YouTube para «Monkeys Spinning Monkeys» de Kevin MacLeod devolvió HTTP 200. La fuente del artista y el resultado están en youtube.json. La prueba de YouTube comprueba el transporte y el procesamiento.

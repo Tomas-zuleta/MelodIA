@@ -32,7 +32,7 @@ def test_invalid_requests(payload, status, code):
 
 def test_missing_model(monkeypatch, tmp_path):
     monkeypatch.setattr(model, "DEFAULT_MODEL_PATH", tmp_path / "missing.keras")
-    assert client.get("/health").json() == {"status": "ok", "model_available": False}
+    assert client.get("/health").json() == {"status": "ok", "model_available": False, "classes": []}
     response = client.post("/predict", json={"url": "https://example.org/audio"})
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "MODEL_NOT_READY"
@@ -129,6 +129,7 @@ def test_predict_processes_real_audio_with_no_padding_for_tempo(monkeypatch, tmp
     monkeypatch.setattr(audio, "estimate_tempo", estimate_tempo)
     response = client.post("/predict", json={"url": "https://example.org/audio"})
     assert response.status_code == 200
+    assert response.json()["genre"] is None
     assert response.json()["tempo_bpm"] == 120.0
     assert response.json()["warning"] == "Clasificación de baja confianza"
 
@@ -162,3 +163,35 @@ def test_detects_tempo_of_regular_clicks():
 
     assert audio.estimate_tempo(signal) == pytest.approx(120, abs=5)
 
+
+def test_combines_distant_segments_before_rejecting(monkeypatch, tmp_path):
+    rate = 8000
+    segment = np.sin(np.arange(30 * rate) * (440 * 2 * np.pi / rate))
+    path = tmp_path / "long.wav"
+    soundfile.write(path, np.concatenate((segment, -segment)), rate)
+
+    @contextmanager
+    def local_audio(url):
+        yield path
+
+    positions = []
+    def process(path, position):
+        positions.append(position)
+        return position, 100 + 20 * position
+
+    def classify(position):
+        values = (0.7, 0.2, 0.1) if position == 0 else (0.1, 0.6, 0.3)
+        return {"probabilities": [{"genre": genre, "probability": p}
+                                 for genre, p in zip(("rock", "pop", "jazz"), values)]}
+
+    monkeypatch.setattr(routes, "require_model", lambda: None)
+    monkeypatch.setattr(routes, "temporary_audio", local_audio)
+    monkeypatch.setattr(routes, "process_audio", process)
+    monkeypatch.setattr(routes, "classify", classify)
+    response = client.post("/predict", json={"url": "https://example.org/song.wav"})
+    assert response.status_code == 200
+    body = response.json()
+    assert positions == [0, 1]
+    assert body["genre"] is None
+    assert body["confidence"] == pytest.approx(0.4)
+    assert body["tempo_bpm"] == 110

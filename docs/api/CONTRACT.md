@@ -14,7 +14,7 @@ Este documento es la fuente común para frontend, backend e IA. Si cambia un cam
 5. El backend devuelve una respuesta JSON al frontend.
 6. Los temporales se eliminan siempre, incluso ante errores.
 
-No se aceptan cargas de archivos, enlaces a páginas de YouTube/Spotify ni mecanismos para eludir DRM o controles de acceso.
+El modo local admite enlaces de YouTube autorizados con `MELODIA_ENABLE_YOUTUBE=1`, FFmpeg y ffprobe. La UI obtiene las clases activas de `GET /health` en el campo `classes`.
 
 ## 2. Base URL y rutas
 
@@ -61,7 +61,7 @@ Reglas:
 }
 ```
 
-- `genre`: etiqueta con mayor probabilidad.
+- `genre`: etiqueta con mayor probabilidad si alcanza 0.50, o `null` cuando el modelo rechaza la pista.
 - `confidence`: probabilidad máxima, número entre 0 y 1.
 - `probabilities`: distribución entregada por la CNN; cada probabilidad está entre 0 y 1. La suma debe ser aproximadamente 1.
 - `tempo_bpm`: BPM numérico o `null` si no se pudo estimar.

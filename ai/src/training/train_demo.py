@@ -1,4 +1,4 @@
-"""CPU-friendly, nine-genre presentation model (not the final 20-class model).
+"""CPU-friendly presentation model for the eligible artist-identified classes.
 
 Run from the repository root:
     python -m ai.src.training.train_demo
@@ -17,7 +17,8 @@ import pandas as pd
 from ..config import ARTIFACTS_DIR, DATASET_DIR, EXPECTED_LOG_MEL_SHAPE, GENRES, RANDOM_SEED
 from ..data.split_dataset import read_audio_manifest, split_by_track, validate_genre_coverage
 from ..evaluation.evaluate_cnn import evaluate_cnn_model
-from .train import _load_partition, _save_labels_and_config
+from .train import cached_batches, _save_labels_and_config
+from sklearn.utils.class_weight import compute_class_weight
 
 
 def build_demo_model(num_classes: int):
@@ -46,7 +47,8 @@ def main():
     parser.add_argument("--metadata", type=Path, default=DATASET_DIR / "metadata_verified.csv")
     parser.add_argument("--output-dir", type=Path, default=ARTIFACTS_DIR / "demo")
     parser.add_argument("--epochs", type=int, default=12)
-    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--balanced", action="store_true", help="Weight underrepresented training classes.")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1:
         parser.error("epochs and batch-size must be positive")
@@ -56,6 +58,9 @@ def main():
 
     tf.keras.utils.set_random_seed(RANDOM_SEED)
     raw = pd.read_csv(args.metadata)
+    if "artist_id" not in raw:
+        raise ValueError("The presentation dataset needs performer identifiers.")
+    raw = raw.loc[raw.artist_id.fillna("").astype(str).str.strip().ne("")]
     counts = raw.groupby("genre")["track_id"].nunique()
     classes = [genre for genre in GENRES if counts.get(genre, 0) >= 7]
     if len(classes) < 2:
@@ -67,20 +72,28 @@ def main():
     if model_path.exists() or manifest.exists():
         raise FileExistsError("Demo run already exists; use a new --output-dir to preserve it.")
     raw.loc[raw["genre"].isin(classes)].to_csv(manifest, index=False)
-    metadata = read_audio_manifest(manifest)
+    metadata = read_audio_manifest(manifest, require_artist=True)
     validate_genre_coverage(metadata, classes)
     train, validation, test = split_by_track(metadata, random_seed=RANDOM_SEED)
     mapping = {genre: index for index, genre in enumerate(classes)}
-    x_train, y_train = _load_partition(train, mapping)
-    x_val, y_val = _load_partition(validation, mapping)
+    x_train = cached_batches(train, mapping, args.batch_size, training=True)
+    y_train = train.genre.map(mapping).to_numpy()
+    x_val = cached_batches(validation, mapping, args.batch_size)
+    weights = None
+    if args.balanced:
+        indices = np.arange(len(classes))
+        weights = dict(zip(indices.tolist(), compute_class_weight('balanced', classes=indices, y=y_train).tolist()))
+    print('Training recordings per genre:', train.groupby('genre')['track_id'].nunique().to_dict(), flush=True)
+    print('Class weights:', weights, flush=True)
     model = build_demo_model(len(classes))
     checkpoint = tf.keras.callbacks.ModelCheckpoint(
         str(model_path), monitor="val_loss", save_best_only=True)
     history = model.fit(
-        x_train, y_train, validation_data=(x_val, y_val),
-        epochs=args.epochs, batch_size=args.batch_size, verbose=2,
+        x_train, validation_data=x_val,
+        epochs=args.epochs, shuffle=False, verbose=2, class_weight=weights,
         callbacks=[checkpoint, tf.keras.callbacks.EarlyStopping(
-            monitor="val_loss", patience=3, restore_best_weights=True)])
+            monitor="val_loss", patience=5, restore_best_weights=True),
+            tf.keras.callbacks.ReduceLROnPlateau(monitor='val_loss', patience=2, factor=0.5, min_lr=1e-6)])
     _save_labels_and_config(model_path, classes)
     pd.concat([frame.assign(partition=name) for name, frame in
                (("train", train), ("validation", validation), ("test", test))]).to_csv(

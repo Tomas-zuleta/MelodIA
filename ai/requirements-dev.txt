@@ -1,2 +1,3 @@
 # Test and code-quality tools for the AI module
 pytest>=8.0,<10.0
+httpx>=0.27,<1

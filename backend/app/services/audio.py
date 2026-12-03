@@ -15,7 +15,7 @@ SUPPORTED_FORMATS = {"MP3", "WAV", "WAVEX", "RF64"}
 READ_FRAMES = 4096
 
 
-def decode(path):
+def decode(path, position=0.0):
     try:
         with soundfile.SoundFile(path) as source:
             if source.format not in SUPPORTED_FORMATS:
@@ -25,14 +25,23 @@ def decode(path):
                 raise APIError("AUDIO_TOO_SHORT")
 
             frames = min(source.frames, rate * ANALYSIS_SECONDS)
+            start_frame = round(position * (source.frames - frames))
+            source.seek(start_frame)
+            ends_at_eof = start_frame + frames == source.frames
             # Leer por bloques para limitar la memoria de señales multicanal.
             chunks = []
             for start in range(0, frames, READ_FRAMES):
                 count = min(READ_FRAMES, frames - start)
                 chunk = source.read(count, dtype="float32", always_2d=True)
-                if len(chunk) != count or not np.isfinite(chunk).all():
+                # MP3 headers can round the final duration up by one MPEG frame.
+                short_tail = (source.format == "MP3" and ends_at_eof
+                              and 0 < frames - start - len(chunk) <= 1152)
+                if (len(chunk) != count and not short_tail) or not np.isfinite(chunk).all():
                     raise APIError("UNSUPPORTED_AUDIO")
-                chunks.append(chunk.mean(axis=1))
+                if len(chunk):
+                    chunks.append(chunk.mean(axis=1))
+                if len(chunk) != count:
+                    break
             return np.concatenate(chunks), rate
     except (soundfile.LibsndfileError, ValueError) as exc:
         raise APIError("UNSUPPORTED_AUDIO") from exc
@@ -52,8 +61,8 @@ def estimate_tempo(audio):
     return None
 
 
-def process_audio(path):
-    waveform, rate = decode(path)
+def process_audio(path, position=0.0):
+    waveform, rate = decode(path, position)
     rms = np.sqrt(np.mean(np.square(waveform, dtype=np.float64)))
     if rms < MIN_SIGNAL_RMS:
         raise APIError("SILENT_AUDIO")

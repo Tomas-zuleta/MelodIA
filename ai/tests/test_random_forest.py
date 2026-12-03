@@ -14,7 +14,7 @@ def test_random_forest_factory_returns_configured_classifier() -> None:
     assert model.n_estimators == 25
     assert model.random_state == 7
     assert model.class_weight == "balanced"
-    assert model.n_jobs == -1
+    assert model.n_jobs == 1
 
 
 def test_random_forest_factory_rejects_invalid_tree_count() -> None:

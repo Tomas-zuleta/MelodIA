@@ -87,10 +87,19 @@ def test_end_to_end_predict_endpoint_with_real_audio(monkeypatch, tmp_path):
     assert response.status_code == 200, response.text
     body = response.json()
     assert set(body) == {"genre", "confidence", "probabilities", "tempo_bpm", "warning"}
-    assert body["genre"]
+    assert (body["genre"] is None) == (body["confidence"] < 0.5)
     assert 0.0 <= body["confidence"] <= 1.0
     total = sum(p["probability"] for p in body["probabilities"])
     assert np.isclose(total, 1.0, atol=1e-3)
     if body["confidence"] < 0.50:
-        assert body["warning"] == "Clasificacion de baja confianza"
+        assert body["warning"] == "Clasificación de baja confianza"
     # El temporario se elimina despues del procesamiento.
+
+
+def test_cumbia_mp3_final_window_handles_frame_rounding():
+    path = REPO_ROOT / "ai/dataset/raw/incompetech/USUAN1100275.mp3"
+    if not path.exists():
+        pytest.skip("Authorized publisher MP3 unavailable")
+    waveform, rate = audio.decode(path, position=1.0)
+    assert 30 * rate - 1152 <= len(waveform) <= 30 * rate
+    assert np.isfinite(waveform).all()

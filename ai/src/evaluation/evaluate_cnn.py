@@ -12,7 +12,7 @@ import pandas as pd
 from ..config import ARTIFACTS_DIR, GENRES, RANDOM_SEED
 from ..data.split_dataset import read_audio_manifest
 from ..data.split_dataset import split_by_track, validate_genre_coverage
-from ..training.train import _load_partition
+from ..training.train import cached_batches
 from .metrics import calculate_classification_metrics, save_evaluation_report
 
 
@@ -74,9 +74,10 @@ def evaluate_cnn_model(
             if sorted(expected.itertuples(index=False, name=None)) != sorted(actual.itertuples(index=False, name=None)):
                 raise ValueError(f"The {name} partition differs from the saved training run.")
 
-    x_test, y_test = _load_partition(test_df, genre_to_index)
+    test = cached_batches(test_df, genre_to_index, 4)
+    y_test = test_df.genre.map(genre_to_index).to_numpy()
     model = tf.keras.models.load_model(source, compile=False)
-    probabilities = np.asarray(model.predict(x_test, verbose=0))
+    probabilities = np.asarray(model.predict(test, verbose=0))
     if probabilities.shape != (len(y_test), len(classes)):
         raise ValueError("CNN predictions do not match the test rows and genre labels.")
 

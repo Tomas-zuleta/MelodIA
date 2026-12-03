@@ -15,7 +15,7 @@ export class ApiError extends Error {
 async function request(path, options = {}) {
   let response;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), path === "/predict" ? 150000 : 15000);
+  const timeout = setTimeout(() => controller.abort(), path === "/predict" ? 150000 : 90000);
 
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
@@ -55,7 +55,7 @@ async function request(path, options = {}) {
 /**
  * @param {string} url URL HTTPS directa a un MP3 o WAV.
  * @returns {Promise<{
- *   genre: string,
+ *   genre: string | null,
  *   confidence: number,
  *   probabilities: Array<{genre: string, probability: number}>,
  *   tempo_bpm: number | null,

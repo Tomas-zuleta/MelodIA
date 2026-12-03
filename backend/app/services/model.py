@@ -3,7 +3,7 @@ from threading import Lock
 import numpy as np
 
 from ai.src.config import EXPECTED_LOG_MEL_SHAPE
-from ai.src.prediction import DEFAULT_MODEL_PATH, ModelNotAvailableError, predict_log_mel
+from ai.src.prediction import DEFAULT_MODEL_PATH, ModelNotAvailableError, _load_trained_classes, predict_log_mel
 from app.errors import APIError
 
 _model_lock = Lock()
@@ -17,7 +17,13 @@ def require_model():
             artifact = DEFAULT_MODEL_PATH.stat()
         except OSError as exc:
             raise APIError("MODEL_NOT_READY") from exc
-        version = (artifact.st_size, artifact.st_mtime_ns, artifact.st_ctime_ns)
+        labels_path = DEFAULT_MODEL_PATH.with_suffix(".labels.json")
+        try:
+            labels = labels_path.stat()
+        except FileNotFoundError:
+            labels = None
+        version = (DEFAULT_MODEL_PATH, artifact.st_size, artifact.st_mtime_ns, artifact.st_ctime_ns,
+                   (labels.st_size, labels.st_mtime_ns, labels.st_ctime_ns) if labels else None)
         if version != _verified_artifact:
             try:
                 predict_log_mel(
@@ -27,6 +33,10 @@ def require_model():
             except ModelNotAvailableError as exc:
                 raise APIError("MODEL_NOT_READY") from exc
             _verified_artifact = version
+
+
+def supported_classes():
+    return list(_load_trained_classes(DEFAULT_MODEL_PATH))
 
 
 def model_available():
