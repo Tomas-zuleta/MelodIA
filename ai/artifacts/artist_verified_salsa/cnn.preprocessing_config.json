@@ -1,0 +1,15 @@
+{
+  "sample_rate": 22050,
+  "min_audio_seconds": 10,
+  "analysis_seconds": 30,
+  "max_audio_samples": 661500,
+  "n_mels": 128,
+  "n_fft": 2048,
+  "hop_length": 512,
+  "center": true,
+  "expected_log_mel_shape": [
+    128,
+    1292,
+    1
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "classes": [
+    "hip_hop",
+    "reggaeton",
+    "pop",
+    "rock",
+    "electronica",
+    "jazz",
+    "musica_clasica",
+    "rnb",
+    "salsa"
+  ],
+  "schema_version": 1
+}
