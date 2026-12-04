@@ -24,6 +24,11 @@ ai/dataset/processed/*
 !ai/dataset/processed/.gitkeep
 ai/artifacts/*
 !ai/artifacts/.gitkeep
+!ai/artifacts/artist_verified_salsa/
+ai/artifacts/artist_verified_salsa/*
+!ai/artifacts/artist_verified_salsa/cnn.keras
+!ai/artifacts/artist_verified_salsa/cnn.labels.json
+!ai/artifacts/artist_verified_salsa/cnn.preprocessing_config.json
 backend/temp/*
 !backend/temp/.gitkeep
 

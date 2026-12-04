@@ -42,16 +42,14 @@ Las instrucciones específicas de instalación y ejecución se documentarán cua
 
 ## Demostración local (Windows, Python 3.11)
 
-La CNN ligera es un prototipo de nueve clases, no el modelo definitivo de veinte. La ejecución local reportada de cinco épocas obtuvo 31,71 % de exactitud y 18,62 % de F1 macro. No se garantiza una clasificación correcta.
-
-Para evitar reentrenar, comparte por un canal autorizado la carpeta completa ai/artifacts/demo con el modelo, etiquetas y configuración. Los artefactos no se descargan con git pull.
+El modelo compartido reconoce nueve clases, incluida salsa. Git distribuye sus pesos, etiquetas y configuración desde `ai/artifacts/artist_verified_salsa`. Para usarlo después de actualizar el repositorio, reinicia el backend con estos comandos.
 
 Desde la raíz, en PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r backend/requirements.txt -r ai/requirements.txt
-$env:MELODIA_MODEL_PATH = "$PWD\ai\artifacts\demo\melodia_cnn.keras"
+$env:MELODIA_MODEL_PATH = "$PWD\ai\artifacts\artist_verified_salsa\cnn.keras"
 $env:PYTHONPATH = "$PWD;$PWD\backend"
 python -m uvicorn app.main:app --port 8000
 ```
